@@ -114,7 +114,7 @@ const STEPS: Step[] = [
   {
     kind: "text",
     question: "How can we reach you?",
-    hint: "Every application is read by our team. We never share your details.",
+    hint: "Every request is read by our team. We never share your details.",
     fields: [
       { field: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
       { field: "phone", label: "Phone or WhatsApp (optional)", type: "tel", autoComplete: "tel" },
@@ -292,8 +292,8 @@ function ApplyPanel() {
         className="apply-panel"
       >
         <div className="flex items-center gap-4">
-          <span className="label-mono text-text-secondary">Application</span>
-          <button type="button" onClick={close} aria-label="Close application" className="text-text-secondary hover:text-text-primary transition-colors">
+          <span className="label-mono text-text-secondary">Free call</span>
+          <button type="button" onClick={close} aria-label="Close" className="text-text-secondary hover:text-text-primary transition-colors">
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
@@ -311,7 +311,7 @@ function ApplyPanel() {
               Thank you, <span className="xp-accent">{answers.fullName.split(" ")[0] || "friend"}.</span>
             </h2>
             <p className="text-text-secondary">
-              Your application is with our team. We will read it properly and reply to {answers.email} with next steps.
+              Your request is with our team. We will read it properly and reply to {answers.email} with next steps.
             </p>
             <div className="mt-8">
               <button type="button" onClick={close} className="btn-glow">
@@ -390,7 +390,7 @@ function ApplyPanel() {
               )}
               {current.kind === "text" ? (
                 <button type="button" onClick={next} disabled={status === "sending"} className="btn-glow">
-                  {step === STEPS.length - 1 ? (status === "sending" ? "Sending…" : "Send Application") : "Continue"}
+                  {step === STEPS.length - 1 ? (status === "sending" ? "Sending…" : "Book My Free Call") : "Continue"}
                   <span aria-hidden="true">→</span>
                 </button>
               ) : null}

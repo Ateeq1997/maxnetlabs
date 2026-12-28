@@ -28,7 +28,8 @@ export type ServiceDetail = {
   whyItMatters: ServiceDetailHighlight[];
   process: ServiceDetailProcessStep[];
   deliverables: string[];
-  idealFor: string[];
+  /** One sentence, shown after a "Best for" label. */
+  bestFor: string;
   tools: string[];
   faqs: Faq[];
   relatedServices: string[];

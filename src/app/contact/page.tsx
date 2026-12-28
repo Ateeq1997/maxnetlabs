@@ -75,7 +75,9 @@ export default function ContactPage() {
       <PageHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
         eyebrow="Contact Us"
-        title="Tell us about your project"
+        title="Tell us what's not working."
+        accent="We'll tell you honestly how we'd fix it — no cost, no obligation."
+        statement
         subtitle="Share a few details about what you want to achieve. A specialist will reply within one business day to arrange a free discovery call."
         shape="chat"
       />
@@ -85,7 +87,8 @@ export default function ContactPage() {
           <div className="lg:col-span-2">
             <h2 className="text-[clamp(1.75rem,1rem+2.2vw,2.75rem)]">Send a message</h2>
             <p className="mt-2 mb-8 text-base">
-              We reply within one business day.
+              Book a free 20-minute call. You&apos;ll leave with a clear next step,
+              whether or not you work with us.
             </p>
             <ContactFormLoader />
           </div>

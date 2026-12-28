@@ -410,7 +410,7 @@ function ContactForm() {
         {isSubmitting ? (
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />
         ) : null}
-        {isSubmitting ? "Sending..." : "Send Message"}
+        {isSubmitting ? "Sending..." : "Book My Free Call"}
       </CTAButton>
     </form>
   );

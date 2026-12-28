@@ -34,7 +34,7 @@ export const siteConfig: SiteConfig = {
   locale: "en_US",
   // Bump this whenever page content changes meaningfully; it feeds the
   // sitemap's lastmod and each page's schema.org dateModified.
-  lastUpdated: "2026-12-22",
+  lastUpdated: "2026-12-28",
   social: [
     // TODO: replace with real social profile URLs
     {

@@ -1,4 +1,16 @@
+import type { Faq } from "@/types/faqs";
 import type { ServiceCategory } from "@/types/services";
+
+import { startingPrices as price } from "./pending-content";
+
+/**
+ * Puts a pricing FAQ first once its real prices are set in
+ * `pending-content.ts`, replacing any existing FAQ with the same question.
+ */
+function withPricing(question: string, answer: string | null, faqs: Faq[]): Faq[] {
+  if (!answer) return faqs;
+  return [{ question, answer }, ...faqs.filter((faq) => faq.question !== question)];
+}
 
 export const serviceCategories: ServiceCategory[] = [
   {
@@ -8,9 +20,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Websites, web apps, mobile apps and custom platforms, engineered to be fast, secure and easy to grow.",
     icon: "Code2",
-    heroHeadline: "Web & Mobile Apps Engineered for Growth",
+    heroHeadline:
+      "Stop paying developers to rebuild the same spreadsheet.",
     heroSubheadline:
-      "From customer-facing apps to internal platforms, we plan, design and engineer software that's fast, reliable and ready to grow with you.",
+      "We build the one system your team will actually use — websites, web apps, mobile apps and internal tools, planned around how you really work, not a generic template.",
     overview: [
       "Great software feels simple to use, but that simplicity comes from careful planning. Before we write any code, we map your users, workflows and data, so the product we build solves the real problem rather than the one described in a two-line brief. The result is software your customers enjoy using and your team can rely on.",
       "We build modern web applications, iOS and Android apps, and custom business systems using proven technologies such as Next.js, React, Node.js and Flutter. Every project includes automated testing, secure cloud deployment and documentation, so you own a well-built product rather than a fragile prototype.",
@@ -92,28 +105,33 @@ export const serviceCategories: ServiceCategory[] = [
       "PostgreSQL",
       "AWS",
     ],
-    faqs: [
-      {
-        question: "How much does it cost to build an app?",
-        answer:
-          "It depends on features, platforms and integrations. A focused MVP costs a fraction of a full multi-platform product. After a discovery session we provide a fixed-price proposal, and we often suggest a phased plan so you can launch sooner and invest as you grow.",
-      },
-      {
-        question: "Which technology stack do you use?",
-        answer:
-          "We mostly use TypeScript, React and Next.js for the web, Node.js for backends, and Flutter or React Native for mobile, hosted on AWS or Vercel. We choose based on your requirements and team, not on habit.",
-      },
-      {
-        question: "Can you take over an existing app from another developer?",
-        answer:
-          "Yes. We start with a code and infrastructure audit, fix critical risks, then continue development. We'll tell you honestly whether it's better to improve what exists or rebuild specific parts.",
-      },
-      {
-        question: "Will I own the source code?",
-        answer:
-          "Yes. You own all source code, designs and accounts from the start. Repositories are set up under your organization, or transferred to you at handover.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does it cost to build an app?",
+      price.app &&
+        `Most fixed-scope mobile apps we build start around ${price.app} depending on complexity. We'll give you an exact number after a free scoping call — no cost, no obligation.`,
+      [
+        {
+          question: "How much does it cost to build an app?",
+          answer:
+            "It depends on features, platforms and integrations. A focused MVP costs a fraction of a full multi-platform product. After a discovery session we provide a fixed-price proposal, and we often suggest a phased plan so you can launch sooner and invest as you grow.",
+        },
+        {
+          question: "Which technology stack do you use?",
+          answer:
+            "We mostly use TypeScript, React and Next.js for the web, Node.js for backends, and Flutter or React Native for mobile, hosted on AWS or Vercel. We choose based on your requirements and team, not on habit.",
+        },
+        {
+          question: "Can you take over an existing app from another developer?",
+          answer:
+            "Yes. We start with a code and infrastructure audit, fix critical risks, then continue development. We'll tell you honestly whether it's better to improve what exists or rebuild specific parts.",
+        },
+        {
+          question: "Will I own the source code?",
+          answer:
+            "Yes. You own all source code, designs and accounts from the start. Repositories are set up under your organization, or transferred to you at handover.",
+        },
+      ]
+    ),
   },
   {
     slug: "ecommerce",
@@ -122,9 +140,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Shopify, WordPress and WooCommerce stores designed for conversion, engineered for speed and supported long after launch.",
     icon: "ShoppingCart",
-    heroHeadline: "Ecommerce Stores That Turn Visitors Into Customers",
+    heroHeadline:
+      "A store that loads fast, checks out smoothly, and doesn't lose sales to a clunky cart.",
     heroSubheadline:
-      "We design, build, migrate and maintain Shopify, WordPress and WooCommerce stores that load fast, rank well and convert on every device.",
+      "We build and fix Shopify, WordPress and WooCommerce stores — from first launch to migrations and ongoing support — so more visitors actually become paying customers.",
     overview: [
       "A good-looking store isn't enough on its own. Online stores win on speed, trust and how easily a shopper gets from product page to paid order. We build ecommerce experiences around that journey: clear product information, fast mobile pages, simple checkouts, and the integrations your team needs to fulfil orders without manual work.",
       "We're platform specialists, not platform salespeople. Shopify suits brands that want a fully hosted platform built to scale. WordPress and WooCommerce suit businesses that want full ownership and deep flexibility. We build on both, migrate stores between platforms without losing rankings, and keep them secure and improving with ongoing maintenance.",
@@ -220,28 +239,34 @@ export const serviceCategories: ServiceCategory[] = [
       "Stripe",
       "Klaviyo",
     ],
-    faqs: [
-      {
-        question: "Should I build my store on Shopify or WooCommerce?",
-        answer:
-          "Shopify suits brands that want a hosted, low-maintenance platform that scales easily. WooCommerce suits businesses that want full ownership, deep customization and no platform transaction fees. We build on both and recommend based on your catalogue, budget and team.",
-      },
-      {
-        question: "How much does an ecommerce website cost?",
-        answer:
-          "It depends on your catalogue size, design and integrations. A customized theme costs far less than a fully bespoke store with ERP integrations. We provide a fixed quote after a short discovery call, so you know the full cost upfront.",
-      },
-      {
-        question: "Can you migrate my existing store without losing SEO?",
-        answer:
-          "Yes. Every migration includes a full URL redirect map, transfer of product, customer and order data, test runs on staging, and Search Console monitoring after launch to protect your rankings.",
-      },
-      {
-        question: "Do you provide support after the store launches?",
-        answer:
-          "Yes. Our monthly maintenance plans cover updates, security, backups, speed monitoring and a block of development hours for new features and improvements.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does an ecommerce website cost?",
+      price.storeBuild &&
+        price.storeMigration &&
+        `Most store builds start around ${price.storeBuild}; migrations around ${price.storeMigration}. We'll confirm your exact number on a free call before you commit to anything.`,
+      [
+        {
+          question: "Should I build my store on Shopify or WooCommerce?",
+          answer:
+            "Shopify suits brands that want a hosted, low-maintenance platform that scales easily. WooCommerce suits businesses that want full ownership, deep customization and no platform transaction fees. We build on both and recommend based on your catalogue, budget and team.",
+        },
+        {
+          question: "How much does an ecommerce website cost?",
+          answer:
+            "It depends on your catalogue size, design and integrations. A customized theme costs far less than a fully bespoke store with ERP integrations. We provide a fixed quote after a short discovery call, so you know the full cost upfront.",
+        },
+        {
+          question: "Can you migrate my existing store without losing SEO?",
+          answer:
+            "Yes. Every migration includes a full URL redirect map, transfer of product, customer and order data, test runs on staging, and Search Console monitoring after launch to protect your rankings.",
+        },
+        {
+          question: "Do you provide support after the store launches?",
+          answer:
+            "Yes. Our monthly maintenance plans cover updates, security, backups, speed monitoring and a block of development hours for new features and improvements.",
+        },
+      ]
+    ),
   },
   {
     slug: "ai-solutions",
@@ -250,9 +275,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "AI assistants, agents and automations connected to your data and tools, built to handle real work reliably.",
     icon: "Sparkles",
-    heroHeadline: "AI Systems That Do Real Work for Your Team",
+    heroHeadline:
+      "AI that answers your customers' questions and frees up your team's time — not a science project.",
     heroSubheadline:
-      "We design, build and deploy AI assistants, agents and automations that answer customers, process data and run workflows, safely and measurably.",
+      "We build AI agents, chatbots and automations that handle the repetitive work (answering FAQs, qualifying leads, updating records) so your team can focus on what needs a human.",
     overview: [
       "AI is most valuable when it removes a real bottleneck: hundreds of repetitive support questions, hours of manual data entry, or leads that wait too long for a reply. We start by finding the tasks in your business where AI can save the most time or create the most revenue, then build a solution around your own data, tools and rules.",
       "Our team builds chat assistants trained on your knowledge base, AI agents that complete multi-step tasks across your apps, document processing pipelines and workflow automations. Everything ships with guardrails, human review where it matters, and analytics, so you know exactly what the AI is doing and the value it creates.",
@@ -341,28 +367,33 @@ export const serviceCategories: ServiceCategory[] = [
       "Pinecone",
       "AWS",
     ],
-    faqs: [
-      {
-        question: "Where should my business start with AI?",
-        answer:
-          "Start with a repetitive, high-volume task that has clear rules and measurable output, such as answering common customer questions, qualifying leads or extracting data from documents. Our opportunity workshop identifies the best first project for you.",
-      },
-      {
-        question: "Is our data safe when using AI?",
-        answer:
-          "Yes. We use enterprise AI APIs that don't train on your data, restrict access by role, and can keep sensitive data inside your own cloud environment. We document exactly where your data goes.",
-      },
-      {
-        question: "Will AI replace my staff?",
-        answer:
-          "In most cases AI takes over the repetitive parts of a role so your team can focus on higher-value work such as complex customer issues, sales conversations and strategy.",
-      },
-      {
-        question: "How long does an AI project take?",
-        answer:
-          "A focused pilot typically takes 3-6 weeks. A full production rollout with integrations usually takes 6-12 weeks, depending on how many systems are involved.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does an AI agent cost?",
+      price.aiAgent &&
+        `A single-purpose AI agent (e.g. answering common customer questions) typically starts around ${price.aiAgent}. We'll scope your exact use case on a free call first.`,
+      [
+        {
+          question: "Where should my business start with AI?",
+          answer:
+            "Start with a repetitive, high-volume task that has clear rules and measurable output, such as answering common customer questions, qualifying leads or extracting data from documents. Our opportunity workshop identifies the best first project for you.",
+        },
+        {
+          question: "Is our data safe when using AI?",
+          answer:
+            "Yes. We use enterprise AI APIs that don't train on your data, restrict access by role, and can keep sensitive data inside your own cloud environment. We document exactly where your data goes.",
+        },
+        {
+          question: "Will AI replace my staff?",
+          answer:
+            "In most cases AI takes over the repetitive parts of a role so your team can focus on higher-value work such as complex customer issues, sales conversations and strategy.",
+        },
+        {
+          question: "How long does an AI project take?",
+          answer:
+            "A focused pilot typically takes 3-6 weeks. A full production rollout with integrations usually takes 6-12 weeks, depending on how many systems are involved.",
+        },
+      ]
+    ),
   },
   {
     slug: "seo-search",
@@ -371,9 +402,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Technical SEO, local search and AI search visibility that bring a steady flow of qualified visitors.",
     icon: "Search",
-    heroHeadline: "Search Visibility That Brings in Customers",
+    heroHeadline:
+      "Show up when your customers search — on Google, and now on AI answers too.",
     heroSubheadline:
-      "Technical SEO, content strategy, local search and AI search optimization that help the right customers find you on Google, Maps and AI assistants.",
+      "SEO, Google Business Profile, site indexing and the new AI/answer-engine visibility (AEO & GEO), handled together so nothing falls through the cracks.",
     overview: [
       "People now search in many places: Google, Google Maps, voice assistants, and AI tools like ChatGPT and Google's AI Overviews. Ranking well across all of them starts with the same foundation: a fast, crawlable website, content that genuinely answers your customers' questions, and strong signals of trust and authority.",
       "We combine technical SEO, on-page optimization, local search and the newer disciplines of Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) into one roadmap. You get clear priorities, hands-on implementation and monthly reports that connect rankings to enquiries and sales.",
@@ -475,28 +507,34 @@ export const serviceCategories: ServiceCategory[] = [
       "PageSpeed Insights",
       "Google Business Profile",
     ],
-    faqs: [
-      {
-        question: "How soon will I see SEO results?",
-        answer:
-          "Technical fixes and quick wins often show movement within 6-10 weeks. Meaningful growth in traffic and leads usually builds over 3-6 months and keeps compounding with consistent work.",
-      },
-      {
-        question: "Can you get my business to the top of the Google Maps results?",
-        answer:
-          "We can't guarantee positions, because no honest agency can, but a well-optimized Google Business Profile with consistent citations, reviews and local content greatly improves your chances of appearing in the local map pack.",
-      },
-      {
-        question: "What are AEO and GEO?",
-        answer:
-          "AEO (Answer Engine Optimization) structures your content to win featured snippets and voice answers. GEO (Generative Engine Optimization) helps AI tools like ChatGPT, Gemini and Google AI Overviews understand, trust and mention your brand.",
-      },
-      {
-        question: "Do you write content as part of SEO?",
-        answer:
-          "Yes. Our plans can include keyword-led content such as service pages, location pages, guides and FAQs, written by specialists and reviewed for accuracy and brand voice.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does SEO cost?",
+      price.seoMonthly &&
+        price.seoTimeframe &&
+        `Ongoing SEO typically starts around ${price.seoMonthly}/month, with results usually becoming visible within ${price.seoTimeframe}. We'll give you a realistic timeline for your industry on a free call.`,
+      [
+        {
+          question: "How soon will I see SEO results?",
+          answer:
+            "Technical fixes and quick wins often show movement within 6-10 weeks. Meaningful growth in traffic and leads usually builds over 3-6 months and keeps compounding with consistent work.",
+        },
+        {
+          question: "Can you get my business to the top of the Google Maps results?",
+          answer:
+            "We can't guarantee positions, because no honest agency can, but a well-optimized Google Business Profile with consistent citations, reviews and local content greatly improves your chances of appearing in the local map pack.",
+        },
+        {
+          question: "What are AEO and GEO?",
+          answer:
+            "AEO (Answer Engine Optimization) structures your content to win featured snippets and voice answers. GEO (Generative Engine Optimization) helps AI tools like ChatGPT, Gemini and Google AI Overviews understand, trust and mention your brand.",
+        },
+        {
+          question: "Do you write content as part of SEO?",
+          answer:
+            "Yes. Our plans can include keyword-led content such as service pages, location pages, guides and FAQs, written by specialists and reviewed for accuracy and brand voice.",
+        },
+      ]
+    ),
   },
   {
     slug: "digital-marketing",
@@ -505,9 +543,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Paid ads, social media and campaign strategy that turn your budget into measurable leads and sales.",
     icon: "Megaphone",
-    heroHeadline: "Campaigns Built for Measurable Growth",
+    heroHeadline:
+      "Marketing you can actually trace back to sales.",
     heroSubheadline:
-      "Strategy, paid advertising and social media management that reach the right people, tell a compelling story and prove their return.",
+      "Strategy, social media, and paid advertising — planned and reported together so you always know what's working and what to cut.",
     overview: [
       "Good marketing starts with knowing who your best customers are and what makes them buy. We combine audience research, sharp creative and careful tracking to build campaigns that reach people at the right moment, on the platforms they actually use, with a message that moves them to act.",
       "From Google and Meta ads to always-on social content and community management, we run every channel against clear goals such as cost per lead, return on ad spend and customer lifetime value. You get transparent reporting, regular testing and a team that keeps shifting budget toward what works.",
@@ -595,28 +634,33 @@ export const serviceCategories: ServiceCategory[] = [
       "Google Tag Manager",
       "Klaviyo",
     ],
-    faqs: [
-      {
-        question: "Which advertising platform is best for my business?",
-        answer:
-          "It depends on how your customers buy. Google Search captures existing demand, Meta and TikTok create demand through discovery, and LinkedIn suits B2B targeting. We recommend a channel mix based on your audience, offer and budget.",
-      },
-      {
-        question: "How much should I spend on ads?",
-        answer:
-          "We'll recommend a starting budget large enough to gather reliable data in your market, often a modest test budget for the first 4-6 weeks, then scale once we know your cost per lead or sale.",
-      },
-      {
-        question: "Do you create the ad creative and social content?",
-        answer:
-          "Yes. Our team writes the copy and designs the graphics, carousels and short-form videos, all tailored to each platform's format and audience.",
-      },
-      {
-        question: "How will I know if marketing is working?",
-        answer:
-          "You get a live dashboard and a monthly report showing spend, leads, sales and cost per result, plus our analysis of what's working and what we'll change next.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does digital marketing cost?",
+      price.marketingMonthly &&
+        `Monthly marketing management typically starts around ${price.marketingMonthly}/month plus ad spend you control directly. We'll recommend a realistic starting budget for your goals on a free call.`,
+      [
+        {
+          question: "Which advertising platform is best for my business?",
+          answer:
+            "It depends on how your customers buy. Google Search captures existing demand, Meta and TikTok create demand through discovery, and LinkedIn suits B2B targeting. We recommend a channel mix based on your audience, offer and budget.",
+        },
+        {
+          question: "How much should I spend on ads?",
+          answer:
+            "We'll recommend a starting budget large enough to gather reliable data in your market, often a modest test budget for the first 4-6 weeks, then scale once we know your cost per lead or sale.",
+        },
+        {
+          question: "Do you create the ad creative and social content?",
+          answer:
+            "Yes. Our team writes the copy and designs the graphics, carousels and short-form videos, all tailored to each platform's format and audience.",
+        },
+        {
+          question: "How will I know if marketing is working?",
+          answer:
+            "You get a live dashboard and a monthly report showing spend, leads, sales and cost per result, plus our analysis of what's working and what we'll change next.",
+        },
+      ]
+    ),
   },
   {
     slug: "design-creative",
@@ -625,9 +669,10 @@ export const serviceCategories: ServiceCategory[] = [
     description:
       "Brand identities, UI/UX and marketing creative that make your business look as good as it is.",
     icon: "Palette",
-    heroHeadline: "Brands and Interfaces People Remember",
+    heroHeadline:
+      "Design that looks right and works right — the first time.",
     heroSubheadline:
-      "Logo design, brand identity, UI/UX and campaign creative that make your business look credible, consistent and easy to choose.",
+      "Logo, brand graphics and UI/UX design built to match how your customers actually use your site, store or app — not just how it looks in a mockup.",
     overview: [
       "Customers decide whether to trust a business within seconds, often before reading a single word. Professional, consistent design signals quality, makes your marketing more effective and helps you charge what you're worth. We design with that purpose in mind: every visual choice should make your business easier to understand and easier to choose.",
       "Our designers create logos and complete brand identities, user-friendly interfaces for websites and apps, and creative assets for social media, ads and print. Everything is delivered with clear guidelines and organized source files, so your brand stays consistent wherever it appears.",
@@ -714,28 +759,34 @@ export const serviceCategories: ServiceCategory[] = [
       "After Effects",
       "Canva",
     ],
-    faqs: [
-      {
-        question: "What's the difference between a logo and a brand identity?",
-        answer:
-          "A logo is a single mark. A brand identity is the full visual system around it, including colours, typography, imagery style, icons and usage rules, which keeps your business recognizable everywhere.",
-      },
-      {
-        question: "How many design concepts will I see?",
-        answer:
-          "Most logo and brand projects include two to three distinct initial concepts, followed by structured revision rounds on your chosen direction. The exact number is agreed in your proposal.",
-      },
-      {
-        question: "Can you design screens for our developers to build?",
-        answer:
-          "Yes. We deliver responsive Figma designs with components, states and specifications that developers can build accurately, and our own development team can build them too.",
-      },
-      {
-        question: "Do I own the final designs?",
-        answer:
-          "Yes. Once the project is complete, full ownership and editable source files are transferred to you.",
-      },
-    ],
+    faqs: withPricing(
+      "How much does a logo/design project cost?",
+      price.logo &&
+        price.brandPackage &&
+        `Logo design typically starts around ${price.logo}; full brand packages around ${price.brandPackage}. We'll quote your exact project on a free call.`,
+      [
+        {
+          question: "What's the difference between a logo and a brand identity?",
+          answer:
+            "A logo is a single mark. A brand identity is the full visual system around it, including colours, typography, imagery style, icons and usage rules, which keeps your business recognizable everywhere.",
+        },
+        {
+          question: "How many design concepts will I see?",
+          answer:
+            "Most logo and brand projects include two to three distinct initial concepts, followed by structured revision rounds on your chosen direction. The exact number is agreed in your proposal.",
+        },
+        {
+          question: "Can you design screens for our developers to build?",
+          answer:
+            "Yes. We deliver responsive Figma designs with components, states and specifications that developers can build accurately, and our own development team can build them too.",
+        },
+        {
+          question: "Do I own the final designs?",
+          answer:
+            "Yes. Once the project is complete, full ownership and editable source files are transferred to you.",
+        },
+      ]
+    ),
   },
 ];
 

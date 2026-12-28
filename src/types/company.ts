@@ -1,6 +1,8 @@
 export type TeamMember = {
   name: string;
   role: string;
+  /** Optional short bio, e.g. "8 years building retail stores." */
+  bio?: string;
   linkedinUrl: string;
 };
 

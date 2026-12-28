@@ -102,12 +102,8 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
       "GA4 and Meta pixel conversion tracking",
       "Store management training and handover guide",
     ],
-    idealFor: [
-      "D2C brands launching or relaunching an online store",
-      "Retailers moving from marketplaces to their own storefront",
-      "Growing stores whose current theme is slow or limiting",
-      "Brands that are scaling up to Shopify Plus",
-    ],
+    bestFor:
+      "a retailer ready to move off a slow or outgrown platform and onto Shopify without losing a single product, order or customer record.",
     tools: [
       "Shopify",
       "Shopify Plus",
@@ -244,12 +240,8 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
       "Staging environment and Git repository",
       "Editor training and documentation",
     ],
-    idealFor: [
-      "Businesses replacing a slow page-builder website",
-      "Content-heavy sites such as blogs, publishers and resource hubs",
-      "Companies that want full ownership of their website",
-      "Teams that publish often and need a simple editor",
-    ],
+    bestFor:
+      "a business that wants full content control alongside its store, without hiring a developer for every blog post.",
     tools: [
       "WordPress",
       "Gutenberg",
@@ -386,12 +378,8 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
       "Ecommerce tracking in GA4",
       "Admin training and store documentation",
     ],
-    idealFor: [
-      "Businesses that want full ownership of their store and data",
-      "Brands combining content marketing with ecommerce",
-      "Stores with complex products, pricing or B2B rules",
-      "Existing WordPress sites ready to start selling online",
-    ],
+    bestFor:
+      "a WordPress site owner who wants to start selling without rebuilding the site from scratch.",
     tools: [
       "WooCommerce",
       "WordPress",
@@ -528,12 +516,8 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
       "Reconnected payments, shipping and integrations",
       "Post-launch SEO and error monitoring report",
     ],
-    idealFor: [
-      "Stores on Magento 1/2 or other ageing platforms",
-      "Brands outgrowing Wix, Squarespace or a basic store builder",
-      "Businesses moving between Shopify and WooCommerce",
-      "Stores with valuable organic traffic they can't afford to lose",
-    ],
+    bestFor:
+      "a store owner who's outgrown their current platform but is afraid of losing sales, SEO rankings or order history during the move.",
     tools: [
       "Shopify",
       "WooCommerce",
@@ -669,12 +653,8 @@ export const ecommerceServiceDetails: Record<string, ServiceDetail> = {
       "Priority support with agreed response times",
       "Monthly store health and performance report",
     ],
-    idealFor: [
-      "Stores without an in-house developer",
-      "Brands preparing for seasonal sales peaks",
-      "WooCommerce stores with many plugins to keep updated",
-      "Shopify stores that need regular theme and app changes",
-    ],
+    bestFor:
+      "a store owner tired of firefighting bugs, slow pages and plugin conflicts alone, who wants one team on call.",
     tools: [
       "Shopify",
       "WooCommerce",

@@ -97,12 +97,8 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
       "Print and web-ready file formats",
       "Full copyright ownership",
     ],
-    idealFor: [
-      "New businesses and startups",
-      "Companies with outdated or DIY logos",
-      "Businesses rebranding after growth or a merger",
-      "Brands launching a new product line",
-    ],
+    bestFor:
+      "a new business that needs a logo it won't want to replace in a year, or an existing one that looks dated next to competitors.",
     tools: ["Adobe Illustrator", "Figma", "Adobe Photoshop", "Adobe InDesign"],
     faqs: [
       {
@@ -227,12 +223,8 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
       "Reusable brand templates",
       "Organized asset library",
     ],
-    idealFor: [
-      "Marketing teams needing regular design support",
-      "Businesses preparing events or launches",
-      "Brands with inconsistent marketing materials",
-      "Startups creating pitch decks",
-    ],
+    bestFor:
+      "a business that needs consistent, professional visuals for ads, social media and print without hiring a full-time designer.",
     tools: ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Figma", "Canva"],
     faqs: [
       {
@@ -357,12 +349,8 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
       "Figma design system",
       "Developer specifications and assets",
     ],
-    idealFor: [
-      "SaaS companies improving activation and retention",
-      "Ecommerce brands improving checkout conversion",
-      "Startups designing a new product",
-      "Businesses redesigning an outdated website or app",
-    ],
+    bestFor:
+      "a site or app that looks fine but customers keep abandoning midway through signup or checkout.",
     tools: ["Figma", "FigJam", "Maze", "Hotjar", "Google Analytics", "Lottie"],
     faqs: [
       {
@@ -487,12 +475,8 @@ export const designServiceDetails: Record<string, ServiceDetail> = {
       "Campaign copy and taglines",
       "Organized source files",
     ],
-    idealFor: [
-      "Product and service launches",
-      "Seasonal and promotional campaigns",
-      "Brand refreshes and rebrands",
-      "Events, trade shows and partnerships",
-    ],
+    bestFor:
+      "a brand that needs a consistent look across its website, store and marketing, instead of everything looking slightly different.",
     tools: ["Adobe Creative Cloud", "After Effects", "Figma", "Cinema 4D", "Premiere Pro"],
     faqs: [
       {

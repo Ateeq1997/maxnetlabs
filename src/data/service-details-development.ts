@@ -97,12 +97,8 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
       "Full source code in your repository",
       "30-day post-launch support",
     ],
-    idealFor: [
-      "Startups launching a new app-based product",
-      "Businesses adding a mobile channel for loyal customers",
-      "Companies replacing an outdated or poorly rated app",
-      "Teams digitizing field work, bookings or ordering",
-    ],
+    bestFor:
+      "a gym chain or clinic replacing a clunky booking app that loses members in the first week; startups launching their first app-based product.",
     tools: ["Flutter", "React Native", "Swift", "Kotlin", "Firebase", "Node.js"],
     faqs: [
       {
@@ -227,12 +223,8 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
       "Cloud hosting and monitoring setup",
       "Source code ownership and handover",
     ],
-    idealFor: [
-      "SaaS founders building or scaling a product",
-      "Businesses offering customers a self-service portal",
-      "Teams replacing spreadsheets with a central system",
-      "Companies modernizing a legacy web application",
-    ],
+    bestFor:
+      "a growing business still running customer bookings, orders or approvals through spreadsheets and email, ready for one central system.",
     tools: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "AWS"],
     faqs: [
       {
@@ -361,12 +353,8 @@ export const developmentServiceDetails: Record<string, ServiceDetail> = {
       "User training and admin guides",
       "Ongoing support and improvement plan",
     ],
-    idealFor: [
-      "Businesses outgrowing spreadsheets",
-      "Operations teams with complex, unique workflows",
-      "Companies paying for several tools that don't integrate",
-      "Firms needing reporting across departments",
-    ],
+    bestFor:
+      "operations teams paying for three disconnected tools that don't talk to each other, and re-typing the same data into each one.",
     tools: ["TypeScript", "Node.js", "Python", "PostgreSQL", "Docker", "AWS"],
     faqs: [
       {

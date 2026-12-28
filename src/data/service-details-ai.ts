@@ -97,12 +97,8 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
       "Technical documentation",
       "Optimization and support plan",
     ],
-    idealFor: [
-      "SaaS products adding AI features",
-      "Support teams handling repetitive questions",
-      "Businesses processing high volumes of documents",
-      "Ecommerce stores wanting smarter product search",
-    ],
+    bestFor:
+      "a business with a repetitive internal process (reporting, data entry, scheduling) eating hours every week.",
     tools: ["OpenAI", "Anthropic Claude", "LangChain", "Pinecone", "Python", "Next.js"],
     faqs: [
       {
@@ -227,12 +223,8 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
       "Runbook and team training",
       "Monthly optimization option",
     ],
-    idealFor: [
-      "Sales teams losing leads to slow response times",
-      "Support teams with high ticket volumes",
-      "Operations teams handling repetitive requests",
-      "Businesses scaling faster than they can hire",
-    ],
+    bestFor:
+      "a team drowning in the same customer questions by email, chat or phone, every single day.",
     tools: ["OpenAI", "Anthropic Claude", "LangGraph", "n8n", "HubSpot", "Zendesk"],
     faqs: [
       {
@@ -357,12 +349,8 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
       "Team walkthrough and training",
       "Optional monitoring retainer",
     ],
-    idealFor: [
-      "Teams spending hours on manual data entry",
-      "Businesses using many disconnected SaaS tools",
-      "Sales teams wanting faster lead follow-up",
-      "Finance teams processing invoices manually",
-    ],
+    bestFor:
+      "a business re-typing the same data between two or three tools that don't talk to each other.",
     tools: ["n8n", "Make", "Zapier", "HubSpot", "Google Workspace", "OpenAI"],
     faqs: [
       {
@@ -487,12 +475,8 @@ export const aiServiceDetails: Record<string, ServiceDetail> = {
       "Monitoring and retraining pipeline",
       "Documentation and handover",
     ],
-    idealFor: [
-      "Businesses with valuable historical data",
-      "Retailers wanting better forecasting or recommendations",
-      "Service firms routing high volumes of requests",
-      "Organizations with large internal knowledge bases",
-    ],
+    bestFor:
+      "a business with a specific, unusual workflow that off-the-shelf AI tools don't quite fit.",
     tools: ["Python", "scikit-learn", "PyTorch", "OpenAI", "AWS SageMaker", "PostgreSQL"],
     faqs: [
       {

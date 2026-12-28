@@ -9,6 +9,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { serviceCategories } from "@/data/services";
 import { JsonLd } from "@/components/seo/json-ld";
 import { publishedTeam } from "@/data/company";
+import { aboutClientStory } from "@/data/pending-content";
 import { siteConfig } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, schemaIds, webPageSchema } from "@/lib/schema";
@@ -53,7 +54,9 @@ const aboutSchema = [
 const STORY = [
   "We started MaxNet Labs after seeing the same pattern again and again. A business would pay one company for a website, another for a store, a freelancer for ads and an SEO agency for rankings, and none of them talked to each other. The website looked fine but didn't convert. The ads sent traffic to the wrong pages. Nobody owned the result.",
   "So we built a team that does all of it properly and works from a single plan. Developers, ecommerce specialists, designers, SEO strategists and marketers share the same goals. When we build your Shopify store, we're already thinking about how it will rank and how the launch campaign will drive sales.",
-  "Today we partner with startups, ecommerce brands and established companies across many industries. The principle hasn't changed: understand the business first, recommend only what will move the numbers, and stay accountable for the results long after launch.",
+  // The new client story replaces this paragraph once it is filled in.
+  aboutClientStory ??
+    "Today we partner with startups, ecommerce brands and established companies across many industries. The principle hasn't changed: understand the business first, recommend only what will move the numbers, and stay accountable for the results long after launch.",
 ];
 
 const WAYS = [
@@ -65,7 +68,7 @@ const WAYS = [
 const BELIEFS = [
   {
     title: "Our Mission",
-    text: "To help growing businesses win online by combining smart strategy, beautiful design and solid engineering in one accountable team, so every website, store, app and campaign we deliver earns its place in the business.",
+    text: "We take one problem at a time, put one team and one named person behind it, and show you the real numbers every month — so every website, store, app and campaign earns its place in the business.",
   },
   {
     title: "Our Vision",
@@ -96,6 +99,23 @@ export default function AboutPage() {
           ))}
         </div>
       </CompactSection>
+
+      {publishedTeam.length ? (
+        <CompactSection
+          eyebrow="Who's Behind This"
+          intro="You'll work directly with a senior strategist, not a rotating account team."
+        >
+          <ul className="grid gap-3 md:grid-cols-3">
+            {publishedTeam.map((member) => (
+              <li key={member.name} className="reveal line-box flex flex-col p-6">
+                <h3>{member.name}</h3>
+                <p className="mt-2.5 text-[0.95rem]">{member.role}</p>
+                {member.bio ? <p className="mt-2.5 text-[0.95rem]">{member.bio}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </CompactSection>
+      ) : null}
 
       <CompactSection
         eyebrow="How We Work"

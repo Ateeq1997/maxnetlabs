@@ -151,6 +151,7 @@ export default async function ServiceCategoryPage({
         eyebrow={category.title}
         eyebrowIcon={<Icon className="text-accent size-5" aria-hidden="true" />}
         title={category.heroHeadline}
+        statement
         subtitle={category.heroSubheadline}
         shape={categoryShapes[category.slug]}
         actions={
@@ -158,9 +159,9 @@ export default async function ServiceCategoryPage({
             <CTAButton
               asChild
               variant="primary"
-              trackingLabel={`${category.title} Hero — Get a Free Consultation`}
+              trackingLabel={`${category.title} Hero — Book My Free Call`}
             >
-              <Link href="/contact">Get a Free Consultation</Link>
+              <Link href="/contact">Book My Free Call</Link>
             </CTAButton>
             <CTAButton
               asChild
@@ -180,7 +181,6 @@ export default async function ServiceCategoryPage({
             {category.title}, <span className="xp-accent">Done Right.</span>
           </>
         }
-        intro={category.tagline}
         items={category.subServices.map((subService) => {
           const SubIcon = subServiceIcons[subService.slug];
           return {

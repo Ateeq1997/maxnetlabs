@@ -13,6 +13,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { categoryShapes } from "@/components/field/category-shapes";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CTAButton } from "@/components/ui/cta-button";
+import { caseLines } from "@/data/pending-content";
 import { getServiceDetail } from "@/data/service-details";
 import {
   findServiceLocation,
@@ -123,7 +124,7 @@ export default async function ServiceDetailPage({
             description: `${detail.intro[0]} ${detail.intro[1]}`,
             url: serviceUrl,
             category: category.title,
-            audiences: detail.idealFor,
+            audiences: [detail.bestFor],
             included: detail.whatsIncluded.map((item) => ({
               name: item.title,
               description: item.description,
@@ -151,9 +152,9 @@ export default async function ServiceDetailPage({
             <CTAButton
               asChild
               variant="primary"
-              trackingLabel={`${detail.title} Hero — Get a Free Consultation`}
+              trackingLabel={`${detail.title} Hero — Book My Free Call`}
             >
-              <Link href="/contact">Get a Free Consultation</Link>
+              <Link href="/contact">Book My Free Call</Link>
             </CTAButton>
             <CTAButton
               asChild
@@ -179,7 +180,8 @@ export default async function ServiceDetailPage({
           { label: "Part of", value: category.title, href: `/services/${category.slug}` },
           { label: "Pricing", value: "Fixed quote" },
         ]}
-        bestFor={detail.idealFor}
+        bestFor={detail.bestFor}
+        caseLine={caseLines[detail.slug]}
       />
 
       <FeatureGrid

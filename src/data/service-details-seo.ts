@@ -97,12 +97,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Schema markup implementation",
       "Monthly performance report",
     ],
-    idealFor: [
-      "Businesses relying too heavily on paid ads",
-      "Websites with traffic that doesn't convert",
-      "Ecommerce stores wanting more organic sales",
-      "Companies entering competitive markets",
-    ],
+    bestFor:
+      "a business with a good website that still isn't showing up on the first page of Google for the searches that matter.",
     tools: ["Semrush", "Ahrefs", "Screaming Frog", "Google Search Console", "GA4", "PageSpeed Insights"],
     faqs: [
       {
@@ -227,12 +223,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Local rank tracking grid",
       "Monthly local performance report",
     ],
-    idealFor: [
-      "Clinics, salons and local service providers",
-      "Trades and home services businesses",
-      "Restaurants, cafes and retail shops",
-      "Multi-location businesses",
-    ],
+    bestFor:
+      "a local business that depends on nearby customers finding them on Google Maps and Search.",
     tools: ["Google Business Profile", "BrightLocal", "Local Falcon", "Google Search Console", "GA4"],
     faqs: [
       {
@@ -357,12 +349,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Keyword opportunity report",
       "Monthly search health summary",
     ],
-    idealFor: [
-      "Sites with unexplained traffic drops",
-      "Businesses that have never set up Search Console",
-      "Websites showing indexing or speed warnings",
-      "Teams wanting data-driven content decisions",
-    ],
+    bestFor:
+      "a site owner who has no idea why traffic dropped, or whether Google can even find their pages.",
     tools: ["Google Search Console", "GA4", "Looker Studio", "PageSpeed Insights", "Screaming Frog"],
     faqs: [
       {
@@ -487,12 +475,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Indexing requests for priority pages",
       "Follow-up verification report",
     ],
-    idealFor: [
-      "New websites not yet appearing on Google",
-      "Sites with many \"Crawled - currently not indexed\" pages",
-      "Ecommerce stores with large catalogues",
-      "Websites after a redesign or migration",
-    ],
+    bestFor:
+      "a newer site, or one that was just redesigned, that isn't showing up in search results yet.",
     tools: ["Google Search Console", "Screaming Frog", "Sitebulb", "Bing Webmaster Tools", "Chrome DevTools"],
     faqs: [
       {
@@ -617,12 +601,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Snippet and PAA tracking report",
       "Content guidelines for your team",
     ],
-    idealFor: [
-      "Businesses whose customers ask many questions before buying",
-      "Brands with expertise to share",
-      "Local services targeting voice searches",
-      "Sites already ranking on page one but not in snippets",
-    ],
+    bestFor:
+      "a business that wants to show up when customers ask AI tools like ChatGPT or Perplexity for recommendations.",
     tools: ["Semrush", "AlsoAsked", "AnswerThePublic", "Google Search Console", "Schema.org"],
     faqs: [
       {
@@ -747,12 +727,8 @@ export const seoServiceDetails: Record<string, ServiceDetail> = {
       "Third-party mention plan",
       "Ongoing AI visibility tracking",
     ],
-    idealFor: [
-      "B2B and SaaS brands with considered purchases",
-      "Agencies and professional service firms",
-      "Ecommerce brands in competitive categories",
-      "Businesses already investing in SEO",
-    ],
+    bestFor:
+      "a business future-proofing its visibility as more customers research through AI search instead of traditional Google.",
     tools: ["ChatGPT", "Gemini", "Perplexity", "Google AI Overviews", "Semrush", "Schema.org"],
     faqs: [
       {

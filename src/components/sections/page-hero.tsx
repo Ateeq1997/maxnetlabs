@@ -4,6 +4,7 @@ import * as React from "react";
 import { FieldAnchor } from "@/components/field/field-anchor";
 import type { ShapeName } from "@/components/field/shapes";
 import type { Photo } from "@/data/photos";
+import { cn } from "@/lib/utils";
 
 type Crumb = {
   label: string;
@@ -18,6 +19,8 @@ type PageHeroProps = {
   title: string;
   /** Italic accent part of the headline. Defaults to the title's second half. */
   accent?: string;
+  /** Sentence headline: keeps its own capitalisation and uses smaller type. */
+  statement?: boolean;
   subtitle: string;
   actions?: React.ReactNode;
   /** Particle drawing shown beside the headline. */
@@ -31,9 +34,9 @@ type PageHeroProps = {
 const titleCase = (value: string) =>
   value.replace(/(^|\s)([a-z])/g, (_, space: string, letter: string) => space + letter.toUpperCase());
 
-function splitTitle(rawTitle: string, rawAccent?: string): [string, string] {
-  const title = titleCase(rawTitle);
-  const accent = rawAccent ? titleCase(rawAccent) : undefined;
+function splitTitle(rawTitle: string, rawAccent?: string, keepCase = false): [string, string] {
+  const title = keepCase ? rawTitle : titleCase(rawTitle);
+  const accent = rawAccent && !keepCase ? titleCase(rawAccent) : rawAccent;
   if (accent) return [title, accent];
   const words = title.split(" ");
   if (words.length < 3) return [title, ""];
@@ -42,8 +45,8 @@ function splitTitle(rawTitle: string, rawAccent?: string): [string, string] {
 }
 
 /** Hero for every inner page: mono kicker, word-by-word serif headline, particle drawing. */
-function PageHero({ breadcrumbs, eyebrow, title, accent, subtitle, actions, shape = "globe" }: PageHeroProps) {
-  const [plain, italic] = splitTitle(title, accent);
+function PageHero({ breadcrumbs, eyebrow, title, accent, statement = false, subtitle, actions, shape = "globe" }: PageHeroProps) {
+  const [plain, italic] = splitTitle(title, accent, statement);
   const plainWords = plain.split(" ");
   const italicWords = italic ? italic.split(" ") : [];
   const total = plainWords.length + italicWords.length;
@@ -75,7 +78,7 @@ function PageHero({ breadcrumbs, eyebrow, title, accent, subtitle, actions, shap
 
           <p className="label-mono text-text-secondary enter mt-6">{eyebrow}</p>
 
-          <h1 className="display-1 mt-4">
+          <h1 className={cn("mt-4", statement ? "display-statement" : "display-1")}>
             {plainWords.map((word, i) => (
               <React.Fragment key={`p${i}`}>
                 <span className="hero-word" style={{ "--i": i } as React.CSSProperties}>
@@ -93,7 +96,7 @@ function PageHero({ breadcrumbs, eyebrow, title, accent, subtitle, actions, shap
           </h1>
 
           <p
-            className="hero-late mt-7 max-w-xl text-lg leading-relaxed text-[rgb(207_214_230/0.82)]"
+            className="hero-late mt-7 max-w-xl [font-variant-ligatures:none] text-lg leading-relaxed text-[rgb(207_214_230/0.82)]"
             style={{ "--words": total } as React.CSSProperties}
           >
             {subtitle}

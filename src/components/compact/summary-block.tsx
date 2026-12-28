@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { ChipRow } from "./chip-row";
 import { CompactSection } from "./compact-section";
 
 type Stat = { value: string; label: string };
@@ -11,14 +10,16 @@ type SummaryBlockProps = {
   paragraphs: readonly string[];
   stats?: Stat[];
   facts?: Fact[];
-  bestFor?: string[];
+  bestFor?: string;
+  /** One real client example. */
+  caseLine?: string;
 };
 
 /**
  * "At a glance" section: the page's core copy (kept in full for search
  * engines), key points as numbered lines and a quick-facts list.
  */
-function SummaryBlock({ title, paragraphs, stats = [], facts = [], bestFor = [] }: SummaryBlockProps) {
+function SummaryBlock({ title, paragraphs, stats = [], facts = [], bestFor, caseLine }: SummaryBlockProps) {
   const words = title.split(" ");
   const cut = Math.max(1, Math.ceil(words.length / 2));
   return (
@@ -34,7 +35,12 @@ function SummaryBlock({ title, paragraphs, stats = [], facts = [], bestFor = [] 
               {paragraph}
             </p>
           ))}
-          {bestFor.length ? <ChipRow label="Best for" items={bestFor} className="mt-3" /> : null}
+          {bestFor ? (
+            <p className="border-accent/50 mt-3 border-l-2 pl-5 text-[1.05rem]">
+              <strong className="text-text-primary font-semibold">Best for:</strong> {bestFor}
+            </p>
+          ) : null}
+          {caseLine ? <p className="border-accent/50 border-l-2 pl-5 text-[1.05rem]">{caseLine}</p> : null}
         </div>
 
         <div className="reveal flex flex-col gap-8">

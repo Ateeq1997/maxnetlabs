@@ -116,7 +116,7 @@ export function buildLlmsFullTxt() {
         ),
         "",
         `Deliverables: ${detail.deliverables.join("; ")}`,
-        `Ideal for: ${detail.idealFor.join("; ")}`,
+        `Best for: ${detail.bestFor}`,
         `Tools: ${detail.tools.join(", ")}`,
         `Typical turnaround: ${detail.turnaround}`,
         `Engagement model: ${detail.engagementModel}`,

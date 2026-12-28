@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 
-import type { Scene } from "@/data/home-scenes";
+import type { Scene, SceneAction as SceneActionData } from "@/data/home-scenes";
 import { siteConfig } from "@/data/site";
 import { chime, setSoundEnabled, soundEnabled, soundServerSnapshot, startSound, subscribeSound } from "@/lib/ambient-sound";
 import { openChat } from "@/lib/chat-events";
@@ -57,12 +57,16 @@ function CharLabel({ text }: { text: string }) {
   );
 }
 
-function SceneAction({ scene, onPause }: { scene: Scene; onPause: () => void }) {
-  const action = scene.action;
-  if (!action) return null;
+function SceneAction({ action, onPause }: { action: SceneActionData; onPause: () => void }) {
   if (action.kind === "link") {
+    const external = action.href.startsWith("http");
     return (
-      <Link href={action.href} className="xp-link xp-late">
+      <Link
+        href={action.href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        className="xp-link xp-late"
+      >
         {action.label} <span aria-hidden="true">↗</span>
       </Link>
     );
@@ -86,10 +90,9 @@ type SceneViewProps = {
   active: boolean;
   anchorRef: (el: HTMLDivElement | null) => void;
   onPause: () => void;
-  onReplay: () => void;
 };
 
-function SceneView({ scene, index, active, anchorRef, onPause, onReplay }: SceneViewProps) {
+function SceneView({ scene, index, active, anchorRef, onPause }: SceneViewProps) {
   const words = scene.title.split(" ").length + (scene.accent?.split(" ").length ?? 0);
   return (
     <section
@@ -105,6 +108,8 @@ function SceneView({ scene, index, active, anchorRef, onPause, onReplay }: Scene
         <p className="xp-kicker label-mono">{scene.kicker}</p>
         <Headline scene={scene} />
         {scene.body ? <p className="xp-body xp-late">{scene.body}</p> : null}
+
+        {scene.tagline ? <p className="xp-tagline xp-late">{scene.tagline}</p> : null}
 
         {scene.ladder ? (
           <ol className="xp-ladder xp-late">
@@ -125,14 +130,11 @@ function SceneView({ scene, index, active, anchorRef, onPause, onReplay }: Scene
 
         {scene.note ? <p className="xp-note label-mono xp-late">{scene.note}</p> : null}
 
-        {scene.action || scene.finale ? (
+        {scene.actions?.length ? (
           <div className="xp-actions">
-            <SceneAction scene={scene} onPause={onPause} />
-            {scene.finale ? (
-              <button type="button" onClick={onReplay} className="xp-replay label-mono xp-late">
-                Replay
-              </button>
-            ) : null}
+            {scene.actions.map((action) => (
+              <SceneAction key={action.label} action={action} onPause={onPause} />
+            ))}
           </div>
         ) : null}
       </div>
@@ -360,10 +362,6 @@ function HomeExperience({ scenes }: { scenes: Scene[] }) {
               anchors.current[i] = el;
             }}
             onPause={() => setPaused(true)}
-            onReplay={() => {
-              setPaused(false);
-              go(0);
-            }}
           />
         ))}
       </div>

@@ -97,12 +97,8 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
       "Campaign calendar",
       "Monthly performance review",
     ],
-    idealFor: [
-      "Businesses with scattered, unmeasured marketing",
-      "Companies launching a new product or market",
-      "Founders who need a marketing team without hiring one",
-      "Brands ready to scale proven channels",
-    ],
+    bestFor:
+      "a business spending on marketing with no clear plan for what should happen first, second and third.",
     tools: ["GA4", "Google Tag Manager", "HubSpot", "Klaviyo", "Looker Studio", "Semrush"],
     faqs: [
       {
@@ -227,12 +223,8 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
       "Influencer shortlist and briefs",
       "Monthly social performance report",
     ],
-    idealFor: [
-      "Consumer brands and ecommerce stores",
-      "Businesses launching new products",
-      "Brands targeting younger audiences",
-      "B2B firms building authority on LinkedIn",
-    ],
+    bestFor:
+      "a business that wants social media to actually bring in customers, not just likes.",
     tools: ["Meta Business Suite", "TikTok Ads Manager", "LinkedIn Campaign Manager", "Canva", "CapCut", "Later"],
     faqs: [
       {
@@ -357,12 +349,8 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
       "Optimized social profiles",
       "Monthly performance report",
     ],
-    idealFor: [
-      "Small businesses without a social media manager",
-      "Clinics, restaurants and local services",
-      "Brands that post irregularly",
-      "Companies wanting a consistent professional image",
-    ],
+    bestFor:
+      "a business owner who knows they should be posting consistently but doesn't have the time.",
     tools: ["Meta Business Suite", "Later", "Canva", "Adobe Express", "Hootsuite", "CapCut"],
     faqs: [
       {
@@ -487,12 +475,8 @@ export const marketingServiceDetails: Record<string, ServiceDetail> = {
       "Weekly optimization",
       "Monthly ROI report",
     ],
-    idealFor: [
-      "Ecommerce stores scaling sales",
-      "Service businesses needing a steady lead flow",
-      "B2B companies targeting decision-makers",
-      "Businesses with ad spend but unclear results",
-    ],
+    bestFor:
+      "a business that has tried running ads before and isn't sure if the money was well spent.",
     tools: ["Google Ads", "Meta Ads Manager", "LinkedIn Campaign Manager", "TikTok Ads", "Google Tag Manager", "GA4"],
     faqs: [
       {

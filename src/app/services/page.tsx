@@ -59,18 +59,20 @@ export default function ServicesPage() {
       <PageHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         eyebrow="Our Services"
-        title="Services to build, sell and grow online"
-        subtitle="Explore six specialist service areas, from websites, stores and apps to AI, SEO and marketing. Choose one or combine several in a single plan with one point of contact."
+        title="Not sure which of these you actually need?"
+        accent="Start here."
+        statement
+        subtitle="Is your problem: (a) no website or app yet, (b) a store that isn't converting, (c) nobody finding you online, or (d) too much manual work eating your week? Tell us and we'll point you to the right place — free."
         shape="network"
       />
-
-      <CategoryDirectory />
 
       <CtaBand
         heading="Not sure where to start?"
         accent="Ask us."
         body="Tell us your goal and budget. We'll recommend the right starting point, free."
       />
+
+      <CategoryDirectory />
     </>
   );
 }

@@ -277,6 +277,11 @@ body::after {
   line-height: 0.96;
 }
 
+.display-statement {
+  font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem);
+  line-height: 1.04;
+}
+
 .display-2 {
   font-size: clamp(2.4rem, 1.3rem + 3.4vw, 4.5rem);
   line-height: 1;
@@ -714,13 +719,25 @@ html.xp-lock body {
   margin-top: 1.6rem;
 }
 
-.xp-replay {
-  color: rgb(207 214 230 / 0.75);
-  transition: color 0.2s;
+.xp-actions .btn-glow {
+  max-width: 100%;
 }
 
-.xp-replay:hover {
-  color: var(--brand);
+@media (max-width: 639px) {
+  .xp-actions .btn-glow {
+    gap: 0.6rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+.xp-tagline {
+  margin-top: 1.2rem;
+  max-width: 36rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--brand);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  color: #eef1f8;
 }
 
 /* Ways-to-work ladder: stepped, indented boxes. */

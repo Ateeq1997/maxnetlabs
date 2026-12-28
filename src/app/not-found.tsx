@@ -55,7 +55,7 @@ export default function NotFound() {
         </nav>
 
         <CTAButton asChild variant="primary" className="mt-4">
-          <Link href="/contact">Talk to Us</Link>
+          <Link href="/contact">Book My Free Call</Link>
         </CTAButton>
       </div>
     </div>
