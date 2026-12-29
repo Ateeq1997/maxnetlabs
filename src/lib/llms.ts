@@ -25,9 +25,10 @@ function header() {
     `- Website: ${url}`,
     `- Email: ${siteConfig.email}`,
     `- Phone: ${siteConfig.phoneDisplay}`,
-    `- Address: ${siteConfig.address}`,
-    `- Hours: ${siteConfig.businessHours}`,
+    ...(siteConfig.address ? [`- Address: ${siteConfig.address}`] : []),
+    ...(siteConfig.businessHours ? [`- Hours: ${siteConfig.businessHours}`] : []),
     `- Contact form: ${url}/contact`,
+    ...siteConfig.social.map((social) => `- ${social.label}: ${social.href}`),
   ];
 }
 

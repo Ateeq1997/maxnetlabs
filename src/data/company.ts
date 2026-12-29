@@ -1,13 +1,13 @@
 import type { CompanyInfo } from "@/types/company";
 
 /**
- * PLACEHOLDER CONTENT — every fact below (founding year, team roster, and
- * headline stats) is a placeholder standing in for real, verified company
+ * PLACEHOLDER CONTENT — every fact below (team roster and headline
+ * stats) is a placeholder standing in for real, verified company
  * information. Replace each one before launch. Team headshots are rendered
  * as gradient avatars until real photos are added at /public/team/<slug>.jpg.
  */
 export const companyInfo: CompanyInfo = {
-  foundedYear: 2019,
+  foundedYear: null,
   team: [
     {
       name: "[Founder Name]",

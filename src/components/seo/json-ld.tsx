@@ -10,7 +10,7 @@ type JsonLdProps = {
  * content containing "</script>" can never break out of the tag.
  */
 function JsonLd({ nodes }: JsonLdProps) {
-  const json = JSON.stringify(schemaGraph(nodes)).replace(/</g, "\u003c");
+  const json = JSON.stringify(schemaGraph(nodes)).replace(/</g, "\\u003c");
 
   return (
     <script

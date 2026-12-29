@@ -19,8 +19,10 @@ import type { Faq } from "@/types/faqs";
 const description =
   "Contact MaxNet Labs for a free discovery call and fixed-price proposal for your website, online store, app, AI, SEO or marketing project.";
 
+const title = "Contact Us: Free Discovery Call & Quote";
+
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title,
   description,
   path: "/contact",
 });
@@ -54,7 +56,7 @@ const contactSchema = [
   webPageSchema({
     type: "ContactPage",
     url: pageUrl,
-    name: `Contact ${siteConfig.name}`,
+    name: `${title} | ${siteConfig.name}`,
     description,
     image: "/opengraph-image",
     mainEntityId: schemaIds.organization,

@@ -25,18 +25,22 @@ const CONTACT_CARDS = [
     value: "Chat with us",
     href: `https://wa.me/${siteConfig.whatsappNumber}`,
   },
-  {
-    icon: MapPin,
-    label: "Office Address",
-    value: siteConfig.address,
-    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`,
-  },
-  {
-    icon: Clock,
-    label: "Business Hours",
-    value: siteConfig.businessHours,
-    href: undefined,
-  },
+  // Address, hours and social links appear once they are set in data/site.ts.
+  ...(siteConfig.address
+    ? [
+        {
+          icon: MapPin,
+          label: "Office Address",
+          value: siteConfig.address,
+          href:
+            siteConfig.googleBusinessProfileUrl ??
+            `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`,
+        },
+      ]
+    : []),
+  ...(siteConfig.businessHours
+    ? [{ icon: Clock, label: "Business Hours", value: siteConfig.businessHours, href: undefined }]
+    : []),
 ];
 
 function ContactInfo() {
@@ -87,7 +91,7 @@ function ContactInfo() {
         })}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 empty:hidden">
         {siteConfig.social.map((social) => {
           const Icon = getIcon(social.icon);
           return (

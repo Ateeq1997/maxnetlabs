@@ -30,6 +30,14 @@ type ServiceCategoryPageProps = {
   params: Promise<{ category: string }>;
 };
 
+// Search titles use the words people type; headings on the page stay as they are.
+const CATEGORY_TITLES: Record<string, string> = {
+  ecommerce: "Shopify & WordPress Ecommerce Development",
+  "ai-solutions": "AI Agents, Chatbots & Automation Services",
+  "seo-search": "SEO, AEO & GEO Services",
+  "design-creative": "Logo, UI/UX & Graphic Design Services",
+};
+
 // Dedicated 150-160 char meta descriptions per category — heroSubheadline is
 // tuned for on-page display copy, not search-result length constraints.
 const CATEGORY_META_DESCRIPTIONS: Record<string, string> = {
@@ -78,11 +86,15 @@ export async function generateMetadata({
   }
 
   return pageMetadata({
-    title: `${category.title} Services`,
+    title: categoryTitle(category),
     description: categoryMetaDescription(category.slug, category.heroSubheadline),
     path: `/services/${category.slug}`,
     image: `/services/${category.slug}/opengraph-image`,
   });
+}
+
+function categoryTitle({ slug, title }: { slug: string; title: string }) {
+  return CATEGORY_TITLES[slug] ?? `${title} Services`;
 }
 
 function categoryMetaDescription(slug: string, fallback: string) {
@@ -112,7 +124,7 @@ export default async function ServiceCategoryPage({
         nodes={[
           webPageSchema({
             url: categoryUrl,
-            name: `${category.title} Services | ${siteConfig.name}`,
+            name: `${categoryTitle(category)} | ${siteConfig.name}`,
             description: categoryMetaDescription(
               category.slug,
               category.heroSubheadline
@@ -131,7 +143,6 @@ export default async function ServiceCategoryPage({
             description: category.description,
             url: categoryUrl,
             offers: offersFromCategory(category, categoryUrl),
-            tools: category.toolsUsed,
           }),
           itemListSchema(
             categoryUrl,

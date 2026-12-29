@@ -24,7 +24,9 @@ function CompactSection({ id, eyebrow, title, intro, align = "left", className, 
         <div className="border-t border-text-primary/[0.09] py-12 md:py-16">
           {eyebrow || title ? (
             <div className={cn("reveal mb-10 flex max-w-2xl flex-col gap-4", centered && "mx-auto items-center text-center")}>
-              {eyebrow ? <p className="label-mono text-text-secondary">{eyebrow}</p> : null}
+              {/* With no headline the kicker is the section's heading, so mark it up as one. */}
+              {eyebrow && title ? <p className="label-mono text-text-secondary">{eyebrow}</p> : null}
+              {eyebrow && !title ? <h2 className="label-mono text-text-secondary leading-[1.65]">{eyebrow}</h2> : null}
               {title ? <h2 className="text-balance">{title}</h2> : null}
               {intro ? <p>{intro}</p> : null}
             </div>

@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import { ApplyPanel } from "@/components/apply/apply-panel";
+import { ApplyPanelLoader } from "@/components/apply/apply-panel-loader";
 import { AiChat } from "@/components/chat/ai-chat";
 import { CustomCursor } from "@/components/field/custom-cursor";
 import { ParticleField } from "@/components/field/particle-field";
@@ -12,7 +12,6 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { HideOnHome } from "@/components/layout/hide-on-home";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/data/site";
 import { bodyFont, monoFont, serifFont } from "@/lib/fonts";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -115,10 +114,9 @@ export default function RootLayout({
         <HideOnHome>
           <Footer />
         </HideOnHome>
-        <ApplyPanel />
+        <ApplyPanelLoader />
         <AiChat />
         <CustomCursor />
-        <Toaster />
         <Analytics />
         <SpeedInsights />
         {GA_ID ? (

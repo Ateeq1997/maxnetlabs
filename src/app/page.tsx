@@ -11,10 +11,12 @@ import { itemListSchema, schemaIds, webPageSchema } from "@/lib/schema";
 const description =
   "MaxNet Labs builds websites, Shopify and WordPress stores, apps and AI tools, then grows them with SEO and digital marketing. One senior team.";
 
-const title = "Web, Ecommerce & AI Agency";
+const title = `Web Development, Ecommerce & AI Agency | ${siteConfig.name}`;
 
 export const metadata: Metadata = pageMetadata({
   title,
+  // The layout's "%s | MaxNet Labs" template does not reach the home page.
+  absoluteTitle: true,
   description,
   path: "",
 });
@@ -24,7 +26,7 @@ const pageUrl = siteConfig.url;
 const homeSchema = [
   webPageSchema({
     url: pageUrl,
-    name: `${siteConfig.name} | ${title}`,
+    name: title,
     description,
     image: "/opengraph-image",
     mainEntityId: schemaIds.organization,

@@ -5,15 +5,13 @@ Work through this list before pointing the real domain at this site. Nothing her
 ## 1. Replace placeholder content
 
 - [ ] `src/data/company.ts` — replace placeholder team member names/roles/photos with real ones.
-- [ ] `src/data/site.ts` — every field marked `// TODO: replace with real ...` needs a real value:
-  - [ ] Real support email (`email`)
-  - [ ] Real phone number (`phone` / `phoneDisplay`)
-  - [ ] Real WhatsApp number (`whatsappNumber`, or set `NEXT_PUBLIC_WHATSAPP_NUMBER`)
-  - [ ] Real business address (`address`, and the same address split into `postalAddress`)
-  - [ ] Real business hours (`businessHours`, and the same hours in `openingHours`)
-  - [ ] Real social profile URLs (`social`) — currently placeholder LinkedIn/Facebook/Instagram/X URLs
-- [ ] `src/data/company.ts` — set the real `foundedYear` (it is published in the Organization schema).
-- [ ] All of the above feed the site-wide Organization/ProfessionalService structured data, so placeholder values are visible to Google until replaced.
+- [ ] `src/data/site.ts` — these are `null`/empty and stay hidden everywhere until real values are set. Copy them exactly from the Google Business Profile:
+  - [ ] `address` and the same address in parts, `postalAddress` (also switches on the local-business structured data)
+  - [ ] `geo` — office latitude/longitude (map data and photo geotags)
+  - [ ] `businessHours` and the same hours in `openingHours`
+  - [ ] `googleBusinessProfileUrl`
+  - [ ] `social` — real profile URLs only
+- [ ] `src/data/company.ts` — set the real `foundedYear`.
 - [ ] `src/data/site.ts` — set `mapEmbedUrl` to a real Google Maps embed URL (Maps → Share → "Embed a map"). The contact page shows a photo until then.
 - [ ] `src/app/privacy-policy/page.tsx` and `src/app/terms-of-service/page.tsx` — both are template content (flagged at the top of each file). **Have a qualified legal professional review both pages** and fill in jurisdiction-specific clauses (governing law/venue, GDPR/CCPA/PIPEDA specifics depending on where the business and its customers are located) before launch.
 
@@ -22,6 +20,8 @@ Work through this list before pointing the real domain at this site. Nothing her
 - [ ] All other new page photography lives in `src/data/photos.ts` and is hotlinked from Unsplash. Check the links still load before launch, and swap in your own photos of your team and office where you have them.
 - [ ] `src/data/company.ts` team — the About page's team section stays hidden while names are `[...]` placeholders and appears automatically once real names are in. Add real headshots to `/public/team/` and update `about-team.tsx` if you want real photos instead of avatars.
 - [ ] Optional: add a real `app/favicon.ico` converted from your final logo. `app/icon.tsx` and `app/apple-icon.tsx` already generate an on-brand monogram icon and don't need changes unless the brand mark changes.
+
+- [ ] Put the company's own photos (never stock) in `photo-originals/`, named by what they show, set `geo`, then run `npm run seo:images`. It compresses them, adds copyright and GPS data and saves them to `public/images/company/`. Run it again whenever `geo` changes, so the logo files are tagged too.
 
 ## 3. Set production environment variables
 
@@ -47,6 +47,8 @@ Set these in Vercel under **Project Settings → Environment Variables** (see RE
 - [ ] Submit `https://<your-domain>/sitemap.xml` under **Sitemaps**.
 - [ ] Confirm `https://<your-domain>/robots.txt` correctly allows crawling and references the sitemap (it's generated dynamically from `src/app/robots.ts` — no manual file to check in, just verify the live output).
 - [ ] Request indexing for the homepage and a few key service pages to speed up initial discovery.
+
+- [ ] Add the site to [Bing Webmaster Tools](https://www.bing.com/webmasters) too (it can import from Search Console), then run `npm run seo:indexnow` after each deployment.
 
 ## 6. Verify the Google Business Profile link
 

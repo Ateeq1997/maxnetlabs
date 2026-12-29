@@ -202,7 +202,7 @@ export default function TermsOfServicePage() {
           <ul>
             <li>Email: {siteConfig.email}</li>
             <li>Phone: {siteConfig.phoneDisplay}</li>
-            <li>Address: {siteConfig.address}</li>
+            {siteConfig.address ? <li>Address: {siteConfig.address}</li> : null}
           </ul>
         </section>
       </div>

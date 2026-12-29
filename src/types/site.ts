@@ -13,6 +13,11 @@ export type PostalAddressParts = {
   addressCountry: string;
 };
 
+export type GeoPoint = {
+  latitude: number;
+  longitude: number;
+};
+
 export type OpeningHours = {
   /** schema.org day names, e.g. "Monday". */
   days: string[];
@@ -31,12 +36,16 @@ export type SiteConfig = {
   phone: string;
   phoneDisplay: string;
   whatsappNumber: string;
-  address: string;
+  /** Null until confirmed; see the note in data/site.ts. */
+  address: string | null;
   /** The same address split into parts, for structured data. */
-  postalAddress: PostalAddressParts;
-  businessHours: string;
+  postalAddress: PostalAddressParts | null;
+  /** Office coordinates, for structured data and photo geotags. */
+  geo: GeoPoint | null;
+  businessHours: string | null;
   /** The same hours in machine-readable form, for structured data. */
-  openingHours: OpeningHours;
+  openingHours: OpeningHours | null;
+  googleBusinessProfileUrl: string | null;
   /** BCP 47 language tag of the site content. */
   language: string;
   /** Open Graph locale, e.g. "en_US". */

@@ -27,6 +27,7 @@ export type BreadcrumbItem = {
 
 const CONTEXT = "https://schema.org";
 const { url: SITE_URL } = siteConfig;
+export const LOGO_PATH = "/images/brand/maxnet-labs-monogram.png";
 
 export const schemaIds = {
   organization: `${SITE_URL}/#organization`,
@@ -51,46 +52,56 @@ export function schemaGraph(nodes: SchemaObject[]): SchemaObject {
 /*  Site-wide entities (emitted from the root layout)                         */
 /* -------------------------------------------------------------------------- */
 
-function postalAddress() {
-  return { "@type": "PostalAddress", ...siteConfig.postalAddress };
-}
-
 /**
- * The business itself. Typed as both Organization and ProfessionalService (a
- * LocalBusiness subtype), which makes it eligible for Google's organization
- * knowledge panel and local business features at the same time.
+ * The business itself. Once the real address is set it is also typed as
+ * ProfessionalService (a LocalBusiness subtype, which requires an address)
+ * and gains its coordinates, map link and opening hours.
  */
 export function organizationSchema(): SchemaObject {
+  const { postalAddress, geo, openingHours, googleBusinessProfileUrl } = siteConfig;
+  const sameAs = [
+    ...siteConfig.social.map((social) => social.href),
+    ...(googleBusinessProfileUrl ? [googleBusinessProfileUrl] : []),
+  ];
+
   return {
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": postalAddress ? ["Organization", "ProfessionalService"] : "Organization",
     "@id": schemaIds.organization,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: SITE_URL,
     description: siteConfig.description,
     slogan: siteConfig.tagline,
-    // app/apple-icon.tsx renders a 180x180 PNG (Google needs >= 112x112).
+    // Made by `npm run seo:images`; square and on white, as Google asks.
     logo: {
       "@type": "ImageObject",
       "@id": schemaIds.logo,
-      url: `${SITE_URL}/apple-icon`,
-      contentUrl: `${SITE_URL}/apple-icon`,
-      width: 180,
-      height: 180,
+      url: `${SITE_URL}${LOGO_PATH}`,
+      contentUrl: `${SITE_URL}${LOGO_PATH}`,
+      width: 512,
+      height: 512,
       caption: siteConfig.name,
     },
     image: `${SITE_URL}/opengraph-image`,
     email: siteConfig.email,
     telephone: siteConfig.phone,
-    address: postalAddress(),
-    foundingDate: String(companyInfo.foundedYear),
+    ...(postalAddress && {
+      address: { "@type": "PostalAddress", ...postalAddress },
+      ...(geo && { geo: { "@type": "GeoCoordinates", ...geo } }),
+      ...(googleBusinessProfileUrl && { hasMap: googleBusinessProfileUrl }),
+      ...(openingHours && {
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: openingHours.days,
+          opens: openingHours.opens,
+          closes: openingHours.closes,
+        },
+      }),
+    }),
+    ...(companyInfo.foundedYear && {
+      foundingDate: String(companyInfo.foundedYear),
+    }),
     areaServed: { "@type": "Place", name: "Worldwide" },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: siteConfig.openingHours.days,
-      opens: siteConfig.openingHours.opens,
-      closes: siteConfig.openingHours.closes,
-    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -135,7 +146,7 @@ export function organizationSchema(): SchemaObject {
         };
       }),
     },
-    sameAs: siteConfig.social.map((social) => social.href),
+    ...(sameAs.length && { sameAs }),
   };
 }
 
@@ -197,7 +208,7 @@ export function webPageSchema(page: WebPageInput): SchemaObject {
     description: page.description,
     inLanguage: siteConfig.language,
     isPartOf: ref(schemaIds.website),
-    about: ref(schemaIds.organization),
+    about: ref(page.mainEntityId ?? schemaIds.organization),
     publisher: ref(schemaIds.organization),
     ...(page.mainEntityId && { mainEntity: ref(page.mainEntityId) }),
     ...(page.hasBreadcrumb !== false && {
@@ -254,8 +265,6 @@ type ServiceSchemaInput = {
   /** Sub-services offered under this service (category pages). */
   offers?: { name: string; description: string; url: string }[];
   related?: { name: string; url: string }[];
-  /** Tools and platforms used to deliver it. */
-  tools?: string[];
 };
 
 export function serviceSchema(service: ServiceSchemaInput): SchemaObject {
@@ -286,10 +295,6 @@ export function serviceSchema(service: ServiceSchemaInput): SchemaObject {
       "@type": "BusinessAudience",
       audienceType,
     }));
-  }
-
-  if (service.tools?.length) {
-    schema.keywords = service.tools.join(", ");
   }
 
   const catalogItems = service.offers?.length

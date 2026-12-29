@@ -42,7 +42,14 @@ function Footer() {
                 {link.label}
               </Link>
             ))}
+            {siteConfig.social.map((social) => (
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="label-mono footer-link !text-text-secondary">
+                {social.label}
+              </a>
+            ))}
           </nav>
+
+          {siteConfig.address ? <address className="text-text-muted mt-6 text-sm not-italic">{siteConfig.address}</address> : null}
 
           <p className="label-mono text-text-muted mt-6 !leading-6 !tracking-[0.14em]">
             © {year} {siteConfig.legalName} ·{" "}

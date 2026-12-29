@@ -2,23 +2,28 @@ import type { Metadata } from "next";
 
 import { CategoryDirectory } from "@/components/compact/category-directory";
 import { CtaBand } from "@/components/compact/cta-band";
+import { FaqSection } from "@/components/sections/faq-section";
 import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
+import { faqs } from "@/data/faqs";
 import { serviceCategories } from "@/data/services";
 import { siteConfig } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import {
   breadcrumbSchema,
+  faqSchema,
   itemListSchema,
   schemaIds,
   webPageSchema,
 } from "@/lib/schema";
 
 const description =
-  "Explore MaxNet Labs's services: web and mobile development, Shopify and WordPress ecommerce, AI solutions, SEO, digital marketing and design.";
+  "Explore MaxNet Labs' services: web and mobile development, Shopify and WordPress ecommerce, AI solutions, SEO, digital marketing and design.";
+
+const title = "Web, Ecommerce, AI, SEO & Marketing Services";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Services",
+  title,
   description,
   path: "/services",
   image: "/services/opengraph-image",
@@ -30,7 +35,7 @@ const servicesSchema = [
   webPageSchema({
     type: "CollectionPage",
     url: pageUrl,
-    name: `Services | ${siteConfig.name}`,
+    name: `${title} | ${siteConfig.name}`,
     description,
     image: "/services/opengraph-image",
     mainEntityId: schemaIds.itemList(pageUrl),
@@ -49,6 +54,7 @@ const servicesSchema = [
       description: category.description,
     }))
   ),
+  faqSchema(faqs, pageUrl),
 ];
 
 export default function ServicesPage() {
@@ -73,6 +79,8 @@ export default function ServicesPage() {
       />
 
       <CategoryDirectory />
+
+      <FaqSection eyebrow="FAQ" title="Before you choose" />
     </>
   );
 }

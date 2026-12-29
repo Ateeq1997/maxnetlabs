@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { getExperience } from "@/lib/experience-store";
+import { startWhenIdle } from "@/lib/start-when-idle";
 import { currentField, subscribeField, type FieldRequest } from "@/lib/field-store";
 
 import { sampleShape, type ShapeName } from "./shapes";
@@ -12,7 +14,7 @@ const SPECTRUM: [number, number, number][] = [
   [227, 174, 40],
   [212, 150, 26],
 ];
-const LIGHT_RGB: [number, number, number] = [255, 248, 228];
+const LIGHT_CSS = "rgb(255,248,228)";
 
 type Particle = {
   // Current position in viewport px (absolute while dust, else relative to anchor).
@@ -43,6 +45,13 @@ function spectrumAt(t: number): [number, number, number] {
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
 }
 
+/** The gradient as ready-made CSS colours: building strings per particle per frame is slow. */
+const SPECTRUM_CSS = Array.from({ length: 64 }, (_, i) => {
+  const [r, g, b] = spectrumAt(i / 63);
+  return `rgb(${r | 0},${g | 0},${b | 0})`;
+});
+const spectrumCss = (t: number) => SPECTRUM_CSS[Math.round(Math.min(Math.max(t, 0), 1) * 63)];
+
 /**
  * Site-wide canvas of glittering particles that morph into line drawings.
  * Purely decorative (aria-hidden); pages request shapes via `pushField`.
@@ -50,7 +59,7 @@ function spectrumAt(t: number): [number, number, number] {
 function ParticleField() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
-  React.useEffect(() => {
+  React.useEffect(() => startWhenIdle(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
@@ -80,6 +89,8 @@ function ParticleField() {
     // Origin used for the particles' stored coordinates, updated every frame.
     let curOx = 0;
     let curOy = 0;
+    /** When the current morph has finished for every particle. */
+    let settledAt = 0;
 
     const particles: Particle[] = Array.from({ length: COUNT }, () => {
       const x = Math.random() * width;
@@ -118,6 +129,7 @@ function ParticleField() {
 
       const points = sampleShape(shape, anchorW, anchorH, COUNT);
       const now = performance.now();
+      settledAt = now + 450 + 2000;
 
       particles.forEach((p, i) => {
         // Current absolute position, re-expressed relative to the new origin.
@@ -169,9 +181,12 @@ function ParticleField() {
 
     let raf = 0;
     let running = true;
+    let lastDraw = 0;
     const frame = (now: number) => {
       if (!running) return;
       raf = requestAnimationFrame(frame);
+      // The home intro covers the canvas completely.
+      if (getExperience().phase === "intro") return;
 
       if (anchor !== observed) {
         if (observed) ro.unobserve(observed);
@@ -183,6 +198,13 @@ function ParticleField() {
       const box = readOrigin();
       const ox = anchor ? box.x : 0;
       const oy = anchor ? box.y : 0;
+
+      // Once settled only the twinkle moves, and 30fps is plenty for that.
+      // Morphs and scrolling still draw every frame.
+      const still = now > settledAt && ox === curOx && oy === curOy;
+      if (still && now - lastDraw < 32) return;
+      lastDraw = now;
+
       curOx = ox;
       curOy = oy;
       const dust = shape === "dust";
@@ -226,18 +248,18 @@ function ParticleField() {
 
         const twinkle = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(t * p.speed * 2 + p.phase);
         let alpha: number;
-        let rgb: [number, number, number];
         if (p.light) {
-          rgb = LIGHT_RGB;
+          ctx.fillStyle = LIGHT_CSS;
           alpha = (dust ? 0.16 : 0.95) * twinkle;
         } else {
-          rgb = spectrumAt(dust ? x / width : (p.tx / Math.max(anchorW, 1)) * 0.8 + (p.ty / Math.max(anchorH, 1)) * 0.2);
+          ctx.fillStyle = spectrumCss(dust ? x / width : (p.tx / Math.max(anchorW, 1)) * 0.8 + (p.ty / Math.max(anchorH, 1)) * 0.2);
           alpha = (dust ? 0.2 : 0.9) * twinkle;
         }
-        ctx.fillStyle = `rgba(${rgb[0] | 0},${rgb[1] | 0},${rgb[2] | 0},${alpha.toFixed(3)})`;
+        ctx.globalAlpha = alpha;
         const size = p.size * (p.light && !dust ? 1.15 : 1);
         ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
     };
     raf = requestAnimationFrame(frame);
@@ -262,7 +284,7 @@ function ParticleField() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.clearTimeout(resizeTimer);
     };
-  }, []);
+  }), []);
 
   return (
     <canvas

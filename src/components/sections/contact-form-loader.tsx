@@ -33,8 +33,19 @@ const ContactForm = dynamic(
   }
 );
 
+// Only this form shows toasts, so they load with it.
+const Toaster = dynamic(
+  () => import("@/components/ui/sonner").then((mod) => mod.Toaster),
+  { ssr: false }
+);
+
 function ContactFormLoader() {
-  return <ContactForm />;
+  return (
+    <>
+      <ContactForm />
+      <Toaster />
+    </>
+  );
 }
 
 export { ContactFormLoader };

@@ -14,7 +14,8 @@ export type CompanyStats = {
 };
 
 export type CompanyInfo = {
-  foundedYear: number;
+  /** Null until confirmed. */
+  foundedYear: number | null;
   team: TeamMember[];
   stats: CompanyStats;
 };

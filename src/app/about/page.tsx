@@ -15,10 +15,12 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, schemaIds, webPageSchema } from "@/lib/schema";
 
 const description =
-  "MaxNet Labs is a technology and digital growth agency serving businesses locally and internationally across development, ecommerce, AI, SEO, marketing and design.";
+  "MaxNet Labs is a technology and digital growth agency helping businesses worldwide with development, ecommerce, AI, SEO, marketing and design.";
+
+const title = "About Us: Web, Ecommerce & AI Team";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title,
   description,
   path: "/about",
 });
@@ -29,7 +31,7 @@ const aboutSchema = [
   webPageSchema({
     type: "AboutPage",
     url: pageUrl,
-    name: `About ${siteConfig.name}`,
+    name: `${title} | ${siteConfig.name}`,
     description,
     image: "/opengraph-image",
     mainEntityId: schemaIds.organization,

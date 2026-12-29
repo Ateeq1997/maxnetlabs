@@ -12,46 +12,34 @@ export const siteConfig: SiteConfig = {
   phoneDisplay: "+92 311 0404882",
   // Digits only, international format (no + or leading 0).
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923110404882",
-  // TODO: replace with real business address
-  address: "123 Market Street, Suite 400, San Francisco, CA 94103",
-  // TODO: keep in sync with `address` above
-  postalAddress: {
-    streetAddress: "123 Market Street, Suite 400",
-    addressLocality: "San Francisco",
-    addressRegion: "CA",
-    postalCode: "94103",
-    addressCountry: "US",
-  },
-  // TODO: replace with real business hours and timezone
-  businessHours: "Monday – Friday, 9:00 AM – 6:00 PM (EST)",
-  // TODO: keep in sync with `businessHours` above
-  openingHours: {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:00",
-    closes: "18:00",
-  },
+  /*
+   * REAL DATA NEEDED. While a value is null (or the list is empty) it stays
+   * off the site, the structured data and /llms.txt, because a wrong address
+   * or profile link harms local ranking more than a missing one. Fill these
+   * in exactly as they appear on the Google Business Profile.
+   */
+  // e.g. "12 Example Road, Suite 3, City, Region 12345"
+  address: null,
+  // The same address in parts: streetAddress, addressLocality, addressRegion,
+  // postalCode, addressCountry (two-letter code). Setting it also marks the
+  // company up as a local business.
+  postalAddress: null,
+  // Google Maps > right-click the office > copy, e.g. { latitude: 0, longitude: 0 }.
+  // Also written into photos by `npm run seo:images`.
+  geo: null,
+  // e.g. "Monday – Friday, 9:00 AM – 6:00 PM (PKT)"
+  businessHours: null,
+  // The same hours, e.g. { days: ["Monday"], opens: "09:00", closes: "18:00" }
+  openingHours: null,
+  // Google Business Profile share link.
+  googleBusinessProfileUrl: null,
   language: "en-US",
   locale: "en_US",
   // Bump this whenever page content changes meaningfully; it feeds the
   // sitemap's lastmod and each page's schema.org dateModified.
-  lastUpdated: "2026-12-28",
-  social: [
-    // TODO: replace with real social profile URLs
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/maxnetlabs",
-      icon: "Linkedin",
-    },
-    {
-      label: "Facebook",
-      href: "https://www.facebook.com/maxnetlabs",
-      icon: "Facebook",
-    },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/maxnetlabs",
-      icon: "Instagram",
-    },
-    { label: "X", href: "https://x.com/maxnetlabs", icon: "X" },
-  ],
+  lastUpdated: "2026-12-29",
+  // Real profiles only, e.g.
+  // { label: "LinkedIn", href: "https://www.linkedin.com/company/...", icon: "Linkedin" }
+  // Icons available: Linkedin, Facebook, Instagram, X.
+  social: [],
 };

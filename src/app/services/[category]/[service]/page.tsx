@@ -130,7 +130,6 @@ export default async function ServiceDetailPage({
               description: item.description,
             })),
             related: relatedServices,
-            tools: detail.tools,
           }),
           faqSchema(detail.faqs, serviceUrl),
         ]}

@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "seo:images": "node --experimental-strip-types --no-warnings scripts/seo-images.mjs",
+    "seo:indexnow": "node --experimental-strip-types --no-warnings scripts/indexnow.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {
