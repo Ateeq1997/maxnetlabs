@@ -93,7 +93,7 @@ export default function AboutPage() {
       <CompactSection eyebrow="Where We Come From">
         <div className="reveal flex max-w-3xl flex-col gap-5">
           {STORY.map((paragraph) => (
-            <p key={paragraph} className="text-[1.05rem]">
+            <p key={paragraph} >
               {paragraph}
             </p>
           ))}
@@ -109,8 +109,8 @@ export default function AboutPage() {
             {publishedTeam.map((member) => (
               <li key={member.name} className="reveal line-box flex flex-col p-6">
                 <h3>{member.name}</h3>
-                <p className="mt-2.5 text-[0.95rem]">{member.role}</p>
-                {member.bio ? <p className="mt-2.5 text-[0.95rem]">{member.bio}</p> : null}
+                <p className="mt-2.5 text-[15.5px] !leading-[1.6]">{member.role}</p>
+                {member.bio ? <p className="mt-2.5 text-[15.5px] !leading-[1.6]">{member.bio}</p> : null}
               </li>
             ))}
           </ul>
@@ -126,7 +126,7 @@ export default function AboutPage() {
             <li key={way.title} className="reveal line-box flex flex-col p-6" data-highlight={index === WAYS.length - 1 || undefined}>
               <span className="num-outline">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-7">{way.title}</h3>
-              <p className="mt-2.5 text-[0.95rem]">{way.text}</p>
+              <p className="mt-2.5 text-[15.5px] !leading-[1.6]">{way.text}</p>
             </li>
           ))}
         </ol>
@@ -140,15 +140,15 @@ export default function AboutPage() {
           </>
         }
       >
-        <ul className="reveal flex flex-col border-t border-white/[0.09]">
+        <ul className="reveal flex flex-col border-t border-text-primary/[0.09]">
           {serviceCategories.map((category, index) => (
             <li key={category.slug}>
               <Link
                 href={`/services/${category.slug}`}
-                className="group flex items-baseline gap-5 border-b border-white/[0.09] py-5 transition-colors hover:border-[#5ee2ff]/40"
+                className="group flex items-baseline gap-5 border-b border-text-primary/[0.09] py-5 transition-colors hover:border-[#e3ae28]/40"
               >
                 <span className="label-mono text-accent !text-[0.62rem]">{String(index + 1).padStart(2, "0")}</span>
-                <span className="font-heading text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] leading-tight text-[#eef1f8] transition-colors group-hover:text-[#8debff]">
+                <span className="font-heading text-[clamp(1.6rem,1.2rem+1.2vw,2.3rem)] leading-tight text-[#f1ebde] transition-colors group-hover:text-[#f0c854]">
                   {category.title}
                 </span>
                 <span className="text-text-muted ml-auto hidden text-sm md:block">{category.tagline}</span>
@@ -163,8 +163,8 @@ export default function AboutPage() {
         <div className="grid gap-10 md:grid-cols-2">
           {BELIEFS.map((belief) => (
             <div key={belief.title} className="reveal flex flex-col gap-4">
-              <h2 className="!text-[clamp(1.9rem,1.3rem+1.6vw,2.7rem)]">{belief.title}</h2>
-              <p className="text-[1.05rem]">{belief.text}</p>
+              <h2>{belief.title}</h2>
+              <p >{belief.text}</p>
             </div>
           ))}
         </div>

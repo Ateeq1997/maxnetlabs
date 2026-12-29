@@ -17,9 +17,9 @@ function CtaBand({ heading, accent = "Ask our AI.", body = "Get an instant answe
   return (
     <section>
       <div className="page-col">
-        <div className="reveal grid gap-8 border-t border-white/[0.09] py-14 md:grid-cols-[1.3fr_1fr] md:items-end md:py-16">
+        <div className="reveal grid gap-8 border-t border-text-primary/[0.09] py-14 md:grid-cols-[1.3fr_1fr] md:items-end md:py-16">
           <div>
-            <h2 className="!text-[clamp(1.8rem,1.2rem+1.8vw,2.7rem)]">
+            <h2>
               {heading} <span className="xp-accent">{accent}</span>
             </h2>
             <p className="mt-3 max-w-lg">{body}</p>

@@ -188,7 +188,7 @@ export default async function ServiceDetailPage({
         eyebrow="What's included"
         title={
           <>
-            Everything in <span className="serif-accent text-gradient">{detail.title}</span>
+            Everything in <span className="xp-accent">{detail.title}</span>
           </>
         }
         items={detail.whatsIncluded}

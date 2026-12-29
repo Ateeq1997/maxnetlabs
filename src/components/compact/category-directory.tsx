@@ -50,12 +50,12 @@ function CategoryDirectory() {
               </h3>
               <p className="mt-2 text-sm">{category.tagline}</p>
 
-              <ul className="mt-5 flex flex-wrap gap-2 border-t border-white/[0.07] pt-5">
+              <ul className="mt-5 flex flex-wrap gap-2 border-t border-text-primary/[0.07] pt-5">
                 {category.subServices.map((subService) => (
                   <li key={subService.slug}>
                     <Link
                       href={`/services/${category.slug}/${subService.slug}`}
-                      className="text-text-secondary inline-flex border border-white/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase transition-colors hover:border-[#5ee2ff]/50 hover:text-[#5ee2ff]"
+                      className="text-text-secondary inline-flex border border-text-primary/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase transition-colors hover:border-[#e3ae28]/50 hover:text-[#e3ae28]"
                     >
                       {subService.title}
                     </Link>

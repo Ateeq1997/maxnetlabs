@@ -1,25 +1,24 @@
 import { cn } from "@/lib/utils";
 
-/**
- * MaxNet Labs wordmark: geometric uppercase "MAXNET" with a gradient square
- * "node" and a small mono "LABS". Used large on the intro screen.
- */
+import { MONOGRAM, WORDMARK } from "./brand-paths";
+
+/** MAXNET wordmark. Used large on the intro screen and the opening slide. */
 function BrandMark({ className }: { className?: string }) {
   return (
-    <span className={cn("brand-word", className)} aria-label="MaxNet Labs" role="img">
-      <span aria-hidden="true">MAXNET</span>
-      <span aria-hidden="true" className="brand-node" />
-      <span aria-hidden="true" className="brand-labs">Labs</span>
-    </span>
+    <svg viewBox="0 -4 977 172" role="img" aria-label="MaxNet Labs" className={cn("brand-word", className)}>
+      <path d={WORDMARK.ink} fill="currentColor" />
+      <path d={WORDMARK.gold} fill="var(--brand)" />
+    </svg>
   );
 }
 
-/** Compact monogram for the header (like a favicon in the nav). */
+/** "M" monogram for the header. */
 function BrandMonogram({ className }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={cn("brand-monogram", className)}>
-      M<span className="brand-node" />
-    </span>
+    <svg viewBox="0 -4 162 172" aria-hidden="true" className={cn("brand-monogram", className)}>
+      <path d={MONOGRAM.ink} fill="currentColor" />
+      <path d={MONOGRAM.gold} fill="var(--brand)" />
+    </svg>
   );
 }
 

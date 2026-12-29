@@ -29,10 +29,10 @@ function FaqSection({ faqs = siteFaqs, eyebrow = "FAQ", title = "Frequently Aske
         </>
       }
     >
-      <Accordion type="single" collapsible className="reveal w-full max-w-3xl border-t border-white/[0.09]">
+      <Accordion type="single" collapsible className="reveal w-full max-w-3xl border-t border-text-primary/[0.09]">
         {faqs.map((faq, i) => (
-          <AccordionItem key={faq.question} value={`faq-${i}`} className="border-white/[0.09]">
-            <AccordionTrigger className="py-5 text-left font-sans text-base font-medium text-[#eef1f8] hover:no-underline">
+          <AccordionItem key={faq.question} value={`faq-${i}`} className="border-text-primary/[0.09]">
+            <AccordionTrigger className="py-5 text-left font-sans text-base font-medium text-[#f1ebde] hover:no-underline">
               {faq.question}
             </AccordionTrigger>
             {/* forceMount keeps every answer in the server-rendered HTML,

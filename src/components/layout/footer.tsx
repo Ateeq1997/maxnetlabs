@@ -17,7 +17,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="page-col">
-        <div className="border-t border-white/[0.09] py-20 md:py-28">
+        <div className="border-t border-text-primary/[0.09] py-20 md:py-28">
           <h2 className="display-2">
             Bring Us <span className="xp-accent">The Problem.</span>
           </h2>
@@ -27,7 +27,7 @@ function Footer() {
           <ApplyButton className="mt-9" />
         </div>
 
-        <div className="border-t border-white/[0.09] py-10">
+        <div className="border-t border-text-primary/[0.09] py-10">
           <nav aria-label="Services" className="flex flex-wrap gap-x-6 gap-y-3">
             {serviceCategories.map((category) => (
               <Link key={category.slug} href={`/services/${category.slug}`} className="label-mono footer-link">

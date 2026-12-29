@@ -39,7 +39,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
         <a
           key={key}
           href={href}
-          className="text-accent underline decoration-[#5ee2ff]/40 underline-offset-2 hover:decoration-[#5ee2ff]"
+          className="text-accent underline decoration-[#e3ae28]/40 underline-offset-2 hover:decoration-[#e3ae28]"
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           {link[1]}

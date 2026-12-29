@@ -14,7 +14,7 @@ import { HideOnHome } from "@/components/layout/hide-on-home";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/data/site";
-import { bodyFont, displayFont, monoFont, serifFont } from "@/lib/fonts";
+import { bodyFont, monoFont, serifFont } from "@/lib/fonts";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 import "./globals.css";
@@ -31,7 +31,7 @@ if (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION) {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#06060b",
 };
 
 export const metadata: Metadata = {
@@ -90,7 +90,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bodyFont.variable} ${displayFont.variable} ${serifFont.variable} ${monoFont.variable}`}
+      className={`${bodyFont.variable} ${serifFont.variable} ${monoFont.variable}`}
       suppressHydrationWarning
     >
       {/* Browser extensions (e.g. Grammarly) inject attributes into <body>

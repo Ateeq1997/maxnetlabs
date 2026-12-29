@@ -6,13 +6,13 @@ import { currentField, subscribeField, type FieldRequest } from "@/lib/field-sto
 
 import { sampleShape, type ShapeName } from "./shapes";
 
-/** Spectrum for "brand" particles, left to right: cyan -> blue -> violet. */
+/** Golds for "brand" particles, left to right. */
 const SPECTRUM: [number, number, number][] = [
-  [94, 226, 255],
-  [79, 125, 255],
-  [155, 107, 255],
+  [240, 200, 84],
+  [227, 174, 40],
+  [212, 150, 26],
 ];
-const LIGHT_RGB: [number, number, number] = [236, 244, 255];
+const LIGHT_RGB: [number, number, number] = [255, 248, 228];
 
 type Particle = {
   // Current position in viewport px (absolute while dust, else relative to anchor).
@@ -195,8 +195,8 @@ function ParticleField() {
         const gy = oy + anchorH / 2;
         const gr = Math.max(anchorW, anchorH) * 0.75;
         const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
-        glow.addColorStop(0, "rgba(79,125,255,0.14)");
-        glow.addColorStop(0.5, "rgba(155,107,255,0.04)");
+        glow.addColorStop(0, "rgba(227,174,40,0.14)");
+        glow.addColorStop(0.5, "rgba(212,150,26,0.04)");
         glow.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = glow;
         ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);

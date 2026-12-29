@@ -8,13 +8,7 @@ import { BrandMonogram } from "@/components/experience/brand-mark";
 import { SoundBars } from "@/components/experience/sound-bars";
 import { siteConfig } from "@/data/site";
 import { setSoundEnabled, soundEnabled, soundServerSnapshot, subscribeSound } from "@/lib/ambient-sound";
-import {
-  experienceControls,
-  getExperience,
-  getServerExperience,
-  openApply,
-  subscribeExperience,
-} from "@/lib/experience-store";
+import { experienceControls, getExperience, getServerExperience, openApply, subscribeExperience } from "@/lib/experience-store";
 import { navLinks } from "@/lib/nav-links";
 import { cn } from "@/lib/utils";
 
@@ -33,71 +27,16 @@ function SoundToggle({ className }: { className?: string }) {
       className={cn("nav-link inline-flex items-center gap-2", className)}
     >
       <SoundBars on={sound} />
-      Sound {sound ? "on" : "off"}
+      <span className="hidden md:inline">Sound {sound ? "on" : "off"}</span>
     </button>
   );
 }
 
-function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const pathname = usePathname();
-  return (
-    <div
-      id="mobile-menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu"
-      hidden={!open}
-      className="fixed inset-0 z-[65] flex flex-col bg-[#05070d]/95 px-6 pt-24 pb-10 backdrop-blur-xl lg:hidden"
-    >
-      <nav aria-label="Mobile" className="flex flex-1 flex-col gap-2">
-        {navLinks.map((link, i) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            onClick={onClose}
-            aria-current={pathname === link.href ? "page" : undefined}
-            className="menu-link"
-            style={{ "--i": i } as React.CSSProperties}
-          >
-            <span className="label-mono text-text-muted mr-4 !text-[0.65rem]">{String(i + 1).padStart(2, "0")}</span>
-            {link.label}
-          </Link>
-        ))}
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            openApply();
-          }}
-          className="menu-link text-left"
-          style={{ "--i": navLinks.length } as React.CSSProperties}
-        >
-          <span className="label-mono text-text-muted mr-4 !text-[0.65rem]">{String(navLinks.length + 1).padStart(2, "0")}</span>
-          <span className="xp-accent">Apply</span>
-        </button>
-      </nav>
-      <div className="flex items-center justify-between">
-        <SoundToggle />
-        <a href={`mailto:${siteConfig.email}`} className="nav-link">{siteConfig.email}</a>
-      </div>
-    </div>
-  );
-}
-
-/** Fixed, transparent top bar in the nuro style: mono links, sound, and home controls. */
+/** Fixed, transparent top bar in the nuro style: mono links, sound, and home controls.
+ * Phones show the same links in one row, with icons for sound, pause and skip. */
 function Header() {
   const pathname = usePathname();
   const experience = React.useSyncExternalStore(subscribeExperience, getExperience, getServerExperience);
-  const [menuOpen, setMenuOpen] = React.useState(false);
-
-  React.useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    if (!menuOpen) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
   const isHome = pathname === "/";
   const hidden = isHome && experience.phase !== "film";
   const showControls = isHome && experience.phase === "film";
@@ -109,12 +48,12 @@ function Header() {
         hidden && "pointer-events-none opacity-0"
       )}
     >
-      <div className="flex h-16 items-center justify-between px-5 sm:px-8 lg:h-[4.5rem] lg:px-14">
-        <Link href="/" aria-label={`${siteConfig.name} home`} className="flex items-center">
+      <div className="flex h-[72px] items-center justify-between gap-3 px-4 lg:px-[60px]">
+        <Link href="/" aria-label={`${siteConfig.name} home`} className="flex shrink-0 items-center">
           <BrandMonogram />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="flex items-center gap-[clamp(6px,2vw,26px)]" aria-label="Main">
           {navLinks.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
             return (
@@ -122,46 +61,39 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className="nav-link"
+                className={cn("nav-link py-2", link.href === "/" && "max-[379px]:hidden")}
               >
                 {link.label}
               </Link>
             );
           })}
-          <button type="button" onClick={openApply} className="nav-link nav-apply">
+          <button type="button" onClick={openApply} className="nav-link">
             Apply
           </button>
           <SoundToggle />
           {showControls && !experience.finished ? (
             <>
-              <button type="button" onClick={() => experienceControls()?.togglePause()} className="nav-link">
-                {experience.paused ? "Play" : "Pause"}
+              <button
+                type="button"
+                onClick={() => experienceControls()?.togglePause()}
+                aria-label={experience.paused ? "Play" : "Pause"}
+                className="nav-link py-2"
+              >
+                <span className="hidden md:inline">{experience.paused ? "Play" : "Pause"}</span>
+                <span aria-hidden="true" className="md:hidden">
+                  {experience.paused ? "▶\uFE0E" : "❙❙"}
+                </span>
               </button>
-              <button type="button" onClick={() => experienceControls()?.skip()} className="nav-link">
-                Skip
+              <button type="button" onClick={() => experienceControls()?.skip()} aria-label="Skip" className="nav-link py-2">
+                <span className="hidden md:inline">Skip</span>
+                <span aria-hidden="true" className="md:hidden">
+                  »
+                </span>
               </button>
             </>
           ) : null}
         </nav>
-
-        <div className="flex items-center gap-5 lg:hidden">
-          {showControls && !experience.finished ? (
-            <button type="button" onClick={() => experienceControls()?.togglePause()} className="nav-link">
-              {experience.paused ? "Play" : "Pause"}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            className="nav-link relative z-[80]"
-          >
-            {menuOpen ? "Close" : "Menu"}
-          </button>
-        </div>
       </div>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </header>
   );
 }

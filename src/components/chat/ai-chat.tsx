@@ -176,15 +176,15 @@ function AiChat() {
         aria-controls="ai-chat-panel"
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
         className={cn(
-          "chat-launcher fixed right-4 bottom-20 z-50 flex h-11 items-center gap-2.5 border border-white/15 bg-[#070a12]/80 px-4 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#5ee2ff]/60 sm:right-8 sm:bottom-24 print:hidden",
+          "chat-launcher fixed right-4 bottom-20 z-50 flex h-11 items-center gap-2.5 border border-text-primary/15 bg-[#0a0a0f]/80 px-4 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#e3ae28]/60 sm:right-8 sm:bottom-24 print:hidden",
           open && "max-sm:hidden"
         )}
       >
         <span aria-hidden="true" className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#5ee2ff]/80" />
-          <span className="relative inline-flex size-2 rounded-full bg-[#5ee2ff]" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#e3ae28]/80" />
+          <span className="relative inline-flex size-2 rounded-full bg-[#e3ae28]" />
         </span>
-        {open ? <X className="size-3.5" aria-hidden="true" /> : <Sparkles className="size-3.5 text-[#5ee2ff]" aria-hidden="true" />}
+        {open ? <X className="size-3.5" aria-hidden="true" /> : <Sparkles className="size-3.5 text-[#e3ae28]" aria-hidden="true" />}
         <span>{open ? "Close" : "Ask AI"}</span>
       </button>
 
@@ -197,9 +197,9 @@ function AiChat() {
         onKeyDown={(event) => {
           if (event.key === "Escape") setOpen(false);
         }}
-        className="fixed inset-x-2 top-2 bottom-2 z-[72] flex flex-col overflow-hidden border border-white/10 bg-[#080b14]/95 shadow-[0_40px_120px_-30px_rgb(79_125_255/0.6)] backdrop-blur-2xl sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-40 sm:h-[min(600px,calc(100svh-12rem))] sm:w-[400px] print:hidden"
+        className="fixed inset-x-2 top-2 bottom-2 z-[72] flex flex-col overflow-hidden border border-text-primary/10 bg-[#0a0a0f]/95 shadow-[0_40px_120px_-30px_rgb(227_174_40/0.6)] backdrop-blur-2xl sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-40 sm:h-[min(600px,calc(100svh-12rem))] sm:w-[400px] print:hidden"
       >
-        <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3.5">
+        <div className="flex items-center justify-between border-b border-text-primary/[0.07] px-4 py-3.5">
           <div className="flex items-center gap-3">
             <span className="text-ink flex size-9 items-center justify-center bg-[image:var(--grad-brand)] text-xs font-bold">
               AI
@@ -208,8 +208,8 @@ function AiChat() {
               <span className="font-heading text-text-primary text-sm font-semibold">
                 {siteConfig.name} AI
               </span>
-              <span className="flex items-center gap-1.5 text-xs text-emerald-400">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-400" />
+              <span className="flex items-center gap-1.5 text-xs text-brand">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
                 Online, replies instantly
               </span>
             </div>
@@ -220,7 +220,7 @@ function AiChat() {
                 type="button"
                 onClick={reset}
                 aria-label="Start a new conversation"
-                className="text-text-muted hover:text-text-primary flex size-9 items-center justify-center rounded-full transition-colors hover:bg-white/5"
+                className="text-text-muted hover:text-text-primary flex size-9 items-center justify-center rounded-full transition-colors hover:bg-text-primary/5"
               >
                 <RotateCcw className="size-4" aria-hidden="true" />
               </button>
@@ -229,7 +229,7 @@ function AiChat() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close AI assistant"
-              className="text-text-muted hover:text-text-primary flex size-9 items-center justify-center rounded-full transition-colors hover:bg-white/5"
+              className="text-text-muted hover:text-text-primary flex size-9 items-center justify-center rounded-full transition-colors hover:bg-text-primary/5"
             >
               <X className="size-4" aria-hidden="true" />
             </button>
@@ -242,7 +242,7 @@ function AiChat() {
           aria-busy={pending}
           className="flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5"
         >
-          <div className="text-text-secondary w-fit max-w-[88%] rounded-2xl rounded-tl-md bg-white/[0.05] px-4 py-2.5 text-sm leading-relaxed">
+          <div className="text-text-secondary w-fit max-w-[88%] rounded-2xl rounded-tl-md bg-text-primary/[0.05] px-4 py-2.5 text-sm leading-relaxed">
             {GREETING}
           </div>
 
@@ -253,7 +253,7 @@ function AiChat() {
                   key={suggestion}
                   type="button"
                   onClick={() => void send(suggestion)}
-                  className="text-text-secondary hover:text-text-primary rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium transition-colors hover:border-[#5ee2ff]/40"
+                  className="text-text-secondary hover:text-text-primary rounded-full border border-text-primary/10 bg-text-primary/[0.03] px-3 py-1.5 text-xs font-medium transition-colors hover:border-[#e3ae28]/40"
                 >
                   {suggestion}
                 </button>
@@ -265,14 +265,14 @@ function AiChat() {
             message.role === "user" ? (
               <div
                 key={index}
-                className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-md bg-[#1b2440] px-4 py-2.5 text-sm leading-relaxed text-[#f4f6fb]"
+                className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-md bg-[#2a2210] px-4 py-2.5 text-sm leading-relaxed text-[#f1ebde]"
               >
                 {message.content}
               </div>
             ) : (
               <div
                 key={index}
-                className="text-text-secondary w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-white/[0.05] px-4 py-2.5"
+                className="text-text-secondary w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-text-primary/[0.05] px-4 py-2.5"
               >
                 {message.content ? (
                   <ChatMarkdown text={message.content} />
@@ -292,8 +292,8 @@ function AiChat() {
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="border-t border-white/[0.07] p-3">
-          <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 pl-3.5 transition-colors focus-within:border-[#5ee2ff]/50">
+        <form onSubmit={onSubmit} className="border-t border-text-primary/[0.07] p-3">
+          <div className="flex items-end gap-2 rounded-2xl border border-text-primary/10 bg-text-primary/[0.03] p-1.5 pl-3.5 transition-colors focus-within:border-[#e3ae28]/50">
             <label htmlFor="ai-chat-input" className="sr-only">
               Message the AI assistant
             </label>
@@ -312,7 +312,7 @@ function AiChat() {
               type="submit"
               disabled={pending || !input.trim()}
               aria-label="Send message"
-              className="text-ink flex size-9 shrink-0 items-center justify-center rounded-xl bg-white transition-all hover:bg-[#5ee2ff] disabled:opacity-30"
+              className="text-ink flex size-9 shrink-0 items-center justify-center rounded-xl bg-text-primary transition-all hover:bg-[#e3ae28] disabled:opacity-30"
             >
               <ArrowUp className="size-4" aria-hidden="true" />
             </button>

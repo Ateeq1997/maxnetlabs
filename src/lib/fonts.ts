@@ -1,20 +1,13 @@
-import { IBM_Plex_Mono, Instrument_Serif, Manrope, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Serif, Inter } from "next/font/google";
 
 /** Body copy. */
-export const bodyFont = Manrope({
+export const bodyFont = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-/** Headlines: tight, geometric grotesk. */
-export const displayFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-/** Editorial accent words inside headlines (italic serif). */
+/** Headlines, with italics for the second half. */
 export const serifFont = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",

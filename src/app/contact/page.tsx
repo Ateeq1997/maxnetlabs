@@ -85,7 +85,7 @@ export default function ContactPage() {
       <Section className="bg-bg-surface">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <h2 className="text-[clamp(1.75rem,1rem+2.2vw,2.75rem)]">Send a message</h2>
+            <h2>Send a message</h2>
             <p className="mt-2 mb-8 text-base">
               Book a free 20-minute call. You&apos;ll leave with a clear next step,
               whether or not you work with us.

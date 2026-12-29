@@ -7,8 +7,8 @@ attribute vec2 p;
 void main() { gl_Position = vec4(p, 0.0, 1.0); }
 `;
 
-// Domain-warped fractal noise: slow, dark smoke tinted with the brand
-// spectrum (deep blue and violet) on the ink background.
+// Domain-warped fractal noise: slow, dark smoke with a faint warm
+// (gold) tint on the near-black background.
 const FRAGMENT = `
 precision mediump float;
 uniform vec2 r;
@@ -34,12 +34,12 @@ void main() {
   vec2 w = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + s * 1.3), fbm(p + 3.0 * q + vec2(8.3, 2.8) - s));
   float f = fbm(p + 2.5 * w);
 
-  vec3 ink = vec3(0.020, 0.027, 0.051);
-  vec3 blue = vec3(0.071, 0.110, 0.235);
-  vec3 violet = vec3(0.118, 0.086, 0.227);
-  vec3 col = mix(ink, blue, smoothstep(0.35, 0.95, f));
-  col = mix(col, violet, smoothstep(0.45, 1.0, w.x) * 0.55);
-  col += vec3(0.05, 0.07, 0.12) * pow(f, 4.0);
+  vec3 ink = vec3(0.026, 0.025, 0.034);
+  vec3 haze = vec3(0.105, 0.100, 0.098);
+  vec3 gold = vec3(0.150, 0.112, 0.045);
+  vec3 col = mix(ink, haze, smoothstep(0.35, 0.95, f));
+  col = mix(col, gold, smoothstep(0.45, 1.0, w.x) * 0.55);
+  col += vec3(0.07, 0.06, 0.04) * pow(f, 4.0);
 
   // Vignette.
   float v = smoothstep(1.25, 0.25, length(uv - 0.5) * 1.6);

@@ -39,7 +39,7 @@ function FeatureGrid({ eyebrow, title, intro, items, footer, className }: Featur
                 ) : null}
               </div>
               <h3 className="mt-7">{item.title}</h3>
-              <p className="mt-2.5 text-[0.95rem] leading-relaxed">{item.description}</p>
+              <p className="mt-2.5 text-[15.5px] !leading-[1.6] leading-relaxed">{item.description}</p>
             </>
           );
           const card = "group line-box flex h-full flex-col p-6";

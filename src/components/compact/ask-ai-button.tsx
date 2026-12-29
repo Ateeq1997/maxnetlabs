@@ -11,7 +11,6 @@ function AskAiButton({ question, label = "Ask our AI" }: { question?: string; la
     <CTAButton
       type="button"
       variant="secondary"
-      className="px-7 py-3.5"
       trackingLabel="Ask AI button"
       onClick={() => openChat(question)}
     >

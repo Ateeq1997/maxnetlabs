@@ -26,31 +26,31 @@ function SummaryBlock({ title, paragraphs, stats = [], facts = [], bestFor, case
     <CompactSection>
       <div className="grid items-start gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="reveal flex flex-col gap-5">
-          <h2 className="display-2 !text-[clamp(2rem,1.2rem+2.4vw,3.4rem)]">
+          <h2 className="text-balance">
             {words.slice(0, cut).join(" ")}{" "}
             <span className="xp-accent">{words.slice(cut).join(" ")}</span>
           </h2>
           {paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-[1.05rem]">
+            <p key={paragraph} >
               {paragraph}
             </p>
           ))}
           {bestFor ? (
-            <p className="border-accent/50 mt-3 border-l-2 pl-5 text-[1.05rem]">
+            <p className="border-accent/50 mt-3 border-l-2 pl-5">
               <strong className="text-text-primary font-semibold">Best for:</strong> {bestFor}
             </p>
           ) : null}
-          {caseLine ? <p className="border-accent/50 border-l-2 pl-5 text-[1.05rem]">{caseLine}</p> : null}
+          {caseLine ? <p className="border-accent/50 border-l-2 pl-5">{caseLine}</p> : null}
         </div>
 
         <div className="reveal flex flex-col gap-8">
           {stats.length ? (
             <ol className="flex flex-col">
               {stats.map((stat, index) => (
-                <li key={stat.value} className="flex gap-5 border-b border-white/[0.09] py-5 first:pt-0">
+                <li key={stat.value} className="flex gap-5 border-b border-text-primary/[0.09] py-5 first:pt-0">
                   <span className="label-mono text-accent pt-1.5 !text-[0.62rem]">{String(index + 1).padStart(2, "0")}</span>
                   <span className="flex flex-col gap-1">
-                    <span className="font-heading text-[1.6rem] leading-tight text-[#eef1f8]">{stat.value}</span>
+                    <span className="font-heading text-[1.6rem] leading-tight text-[#f1ebde]">{stat.value}</span>
                     <span className="text-text-secondary text-sm leading-snug">{stat.label}</span>
                   </span>
                 </li>

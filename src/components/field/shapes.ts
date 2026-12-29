@@ -1,10 +1,12 @@
+import { MONOGRAM } from "@/components/experience/brand-paths";
+
 /**
  * Line drawings the particle field can form.
  *
  * Each shape is drawn once onto an offscreen canvas and the lit pixels are
  * sampled as particle targets. Two "inks" are used:
- *   BRAND (red channel)  -> particles in the cyan / blue / violet spectrum
- *   LIGHT (green channel) -> bright white highlight particles
+ *   BRAND (red channel)  -> particles in the gold range
+ *   LIGHT (green channel) -> bright ivory highlight particles
  */
 
 export const BRAND = "rgb(255,0,0)";
@@ -94,12 +96,10 @@ const shapes = {
     text(ctx, "AI", cx, cy + s * 0.01, s * 0.2, LIGHT, "fill", 900);
   },
 
-  /** Wordmark inside a glowing ellipse (the brand moment). */
+  /** Glowing ellipse; the solid wordmark is laid over it (see SceneView). */
   logo: (ctx, w, h) => {
-    const lw = Math.min(w, h) * 0.02;
-    ellipse(ctx, w / 2, h / 2, w * 0.47, h * 0.42, BRAND, lw);
-    const size = Math.min(h * 0.36, w * 0.14);
-    text(ctx, "MAXNET", w / 2, h / 2, size, LIGHT, "stroke", 900);
+    const rx = w * 0.48;
+    ellipse(ctx, w / 2, h / 2, rx, Math.min(h * 0.46, rx * 0.34), BRAND, Math.max(3, w * 0.012));
   },
 
   /** Browser window with code brackets: web & app development. */
@@ -267,16 +267,15 @@ const shapes = {
 
   /** Big filled monogram for the finale. */
   monogram: (ctx, w, h) => {
-    const size = Math.min(w, h) * 0.95;
-    text(ctx, "M", w / 2, h / 2 + size * 0.04, size, BRAND, "stroke", 900);
+    const size = Math.min(w, h) * 0.8;
+    const k = size / MONOGRAM.height;
     ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.font = `900 ${size}px Arial, Helvetica, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.strokeStyle = LIGHT;
-    ctx.lineWidth = Math.max(1.5, size * 0.012);
-    ctx.strokeText("M", w / 2 - size * 0.02, h / 2 + size * 0.02);
+    ctx.translate((w - MONOGRAM.width * k) / 2, (h - size) / 2);
+    ctx.scale(k, k);
+    ctx.fillStyle = LIGHT;
+    ctx.fill(new Path2D(MONOGRAM.ink));
+    ctx.fillStyle = BRAND;
+    ctx.fill(new Path2D(MONOGRAM.gold));
     ctx.restore();
   },
 
@@ -301,7 +300,8 @@ export type SampledPoint = { x: number; y: number; light: boolean };
  * Returns points in the shape's local coordinates (0..w, 0..h).
  */
 export function sampleShape(name: ShapeName, w: number, h: number, count: number): SampledPoint[] {
-  if (name === "dust" || w < 4 || h < 4) return [];
+  // Too small to read as a drawing: let the particles drift as dust instead.
+  if (name === "dust" || w < 48 || h < 48) return [];
 
   // Sample on a reduced canvas for speed, then scale back up.
   const scale = Math.min(1, 520 / Math.max(w, h));

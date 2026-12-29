@@ -53,32 +53,35 @@ function PageHero({ breadcrumbs, eyebrow, title, accent, statement = false, subt
 
   return (
     <section className="relative pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="page-col grid items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="page-col grid items-center gap-8 lg:grid-cols-[minmax(0,498fr)_minmax(0,430fr)] lg:gap-10">
         <div className="order-2 flex min-w-0 flex-col items-start lg:order-1">
-          <nav aria-label="Breadcrumb" className="enter">
-            <ol className="label-mono text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1 !text-[0.62rem]">
-              {breadcrumbs.map((crumb, index) => (
-                <React.Fragment key={crumb.label}>
-                  {index > 0 ? <li aria-hidden="true">/</li> : null}
-                  {crumb.href ? (
-                    <li>
-                      <Link href={crumb.href} className="hover:text-text-primary transition-colors">
+          {/* Top-level pages show only the kicker; deeper pages need the way back. */}
+          {breadcrumbs.length > 2 ? (
+            <nav aria-label="Breadcrumb" className="enter mb-6">
+              <ol className="label-mono text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1 !text-[0.62rem]">
+                {breadcrumbs.map((crumb, index) => (
+                  <React.Fragment key={crumb.label}>
+                    {index > 0 ? <li aria-hidden="true">/</li> : null}
+                    {crumb.href ? (
+                      <li>
+                        <Link href={crumb.href} className="hover:text-text-primary transition-colors">
+                          {crumb.label}
+                        </Link>
+                      </li>
+                    ) : (
+                      <li className="text-text-secondary" aria-current="page">
                         {crumb.label}
-                      </Link>
-                    </li>
-                  ) : (
-                    <li className="text-text-secondary" aria-current="page">
-                      {crumb.label}
-                    </li>
-                  )}
-                </React.Fragment>
-              ))}
-            </ol>
-          </nav>
+                      </li>
+                    )}
+                  </React.Fragment>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
 
-          <p className="label-mono text-text-secondary enter mt-6">{eyebrow}</p>
+          <p className="label-mono text-text-secondary enter">{eyebrow}</p>
 
-          <h1 className={cn("mt-4", statement ? "display-statement" : "display-1")}>
+          <h1 className={cn("mt-[22px]", statement ? "display-statement" : "display-1")}>
             {plainWords.map((word, i) => (
               <React.Fragment key={`p${i}`}>
                 <span className="hero-word" style={{ "--i": i } as React.CSSProperties}>
@@ -96,7 +99,7 @@ function PageHero({ breadcrumbs, eyebrow, title, accent, statement = false, subt
           </h1>
 
           <p
-            className="hero-late mt-7 max-w-xl [font-variant-ligatures:none] text-lg leading-relaxed text-[rgb(207_214_230/0.82)]"
+            className="hero-late text-text-secondary mt-7 max-w-[34em] !text-[length:clamp(17px,1.4vw,21px)] !leading-[1.55] [font-variant-ligatures:none]"
             style={{ "--words": total } as React.CSSProperties}
           >
             {subtitle}

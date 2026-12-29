@@ -23,7 +23,7 @@ function ChipRow({
         {items.map((item) => {
           const chip = typeof item === "string" ? { label: item } : item;
           const base =
-            "inline-flex items-center gap-1 border border-white/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase";
+            "inline-flex items-center gap-1 border border-text-primary/[0.1] px-2.5 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] uppercase";
           return (
             <li key={chip.label}>
               {chip.href ? (
@@ -31,7 +31,7 @@ function ChipRow({
                   href={chip.href}
                   className={cn(
                     base,
-                    "text-text-primary transition-colors hover:border-[#5ee2ff]/50 hover:text-[#5ee2ff]"
+                    "text-text-primary transition-colors hover:border-[#e3ae28]/50 hover:text-[#e3ae28]"
                   )}
                 >
                   {chip.label}

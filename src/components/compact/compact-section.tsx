@@ -21,12 +21,12 @@ function CompactSection({ id, eyebrow, title, intro, align = "left", className, 
   return (
     <section id={id} className={cn("relative scroll-mt-24", className)}>
       <div className="page-col">
-        <div className="border-t border-white/[0.09] py-14 md:py-20">
+        <div className="border-t border-text-primary/[0.09] py-12 md:py-16">
           {eyebrow || title ? (
             <div className={cn("reveal mb-10 flex max-w-2xl flex-col gap-4", centered && "mx-auto items-center text-center")}>
               {eyebrow ? <p className="label-mono text-text-secondary">{eyebrow}</p> : null}
-              {title ? <h2 className="display-2 !text-[clamp(2rem,1.2rem+2.4vw,3.4rem)]">{title}</h2> : null}
-              {intro ? <p className="text-base md:text-lg">{intro}</p> : null}
+              {title ? <h2 className="text-balance">{title}</h2> : null}
+              {intro ? <p>{intro}</p> : null}
             </div>
           ) : null}
           {children}

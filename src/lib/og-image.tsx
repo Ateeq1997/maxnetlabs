@@ -25,7 +25,7 @@ export function renderOgImage({
           alignItems: "flex-start",
           justifyContent: "center",
           padding: "80px",
-          background: "radial-gradient(circle at 85% 20%, #1c2a5a 0%, #05070d 55%)",
+          background: "radial-gradient(circle at 85% 20%, #2e230a 0%, #06060b 55%)",
         }}
       >
         <div
@@ -35,7 +35,7 @@ export function renderOgImage({
             fontWeight: 700,
             letterSpacing: "0.15em",
             textTransform: "uppercase",
-            color: "#5ee2ff",
+            color: "#e3ae28",
             marginBottom: 28,
           }}
         >
@@ -46,7 +46,7 @@ export function renderOgImage({
             display: "flex",
             fontSize: 60,
             fontWeight: 700,
-            color: "#f4f6fb",
+            color: "#f1ebde",
             lineHeight: 1.15,
             maxWidth: 1000,
           }}
@@ -58,7 +58,7 @@ export function renderOgImage({
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#a9b1c4",
+              color: "#aaa69d",
               marginTop: 28,
               maxWidth: 900,
             }}
@@ -71,7 +71,7 @@ export function renderOgImage({
             display: "flex",
             fontSize: 24,
             fontWeight: 600,
-            color: "#9494a0",
+            color: "#8a867e",
             marginTop: "auto",
             letterSpacing: "0.05em",
             textTransform: "uppercase",

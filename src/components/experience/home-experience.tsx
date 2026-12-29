@@ -103,7 +103,9 @@ function SceneView({ scene, index, active, anchorRef, onPause }: SceneViewProps)
       className={cn("xp-scene", `xp-${scene.layout}`, active && "is-active")}
       style={{ "--words": words } as React.CSSProperties}
     >
-      <div ref={anchorRef} className="xp-art" aria-hidden="true" />
+      <div ref={anchorRef} className="xp-art" aria-hidden="true">
+        {scene.shape === "logo" ? <BrandMark className="xp-art-logo" /> : null}
+      </div>
       <div className="xp-copy">
         <p className="xp-kicker label-mono">{scene.kicker}</p>
         <Headline scene={scene} />
@@ -158,7 +160,7 @@ function Intro({ leaving, origin, onBegin, onSkip }: {
     >
       <div className="xp-intro-center">
         <BrandMark className="xp-intro-logo" />
-        <h1 className="xp-intro-title label-mono">
+        <h1 className="sr-only">
           {siteConfig.name}: Web, Ecommerce &amp; AI Studio
         </h1>
       </div>
@@ -335,7 +337,9 @@ function HomeExperience({ scenes }: { scenes: Scene[] }) {
   const onStageClick = (event: React.MouseEvent) => {
     if (phase !== "film") return;
     if ((event.target as HTMLElement).closest("a, button, input, textarea, select")) return;
-    if (index < last) next();
+    // Phones and tablets: tap the left third to go back, anywhere else for next.
+    if (window.innerWidth < 1024 && event.clientX < window.innerWidth / 3) prev();
+    else if (index < last) next();
   };
 
   const duration = scene.duration ?? 7.5;
@@ -380,6 +384,15 @@ function HomeExperience({ scenes }: { scenes: Scene[] }) {
           </span>
         </div>
 
+        <div className="flex w-full items-center justify-end gap-9 lg:hidden">
+          <span className="label-mono text-text-secondary !text-[10px] !tracking-[0.14em]">Tap left / right</span>
+          {index < last ? (
+            <button type="button" onClick={() => go(last)} className="label-mono text-text-primary py-2 !text-[10px] !tracking-[0.14em]">
+              Skip to the end <span aria-hidden="true">»</span>
+            </button>
+          ) : null}
+        </div>
+
         <ol className="xp-segments" aria-label={`Scene ${index + 1} of ${scenes.length}`}>
           {scenes.map((item, i) => (
             <li key={item.id}>
@@ -400,8 +413,8 @@ function HomeExperience({ scenes }: { scenes: Scene[] }) {
           ))}
         </ol>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <span className="label-mono text-text-muted">© {new Date().getFullYear()} {siteConfig.name}</span>
+        <div className="flex w-full items-center justify-center gap-4 lg:w-auto">
+          <span className="label-mono text-text-muted !text-[10px] !tracking-[0.12em]">© {new Date().getFullYear()} {siteConfig.name}</span>
           <Link href="/privacy-policy" className="label-mono xp-bar-link">Privacy</Link>
           <Link href="/terms-of-service" className="label-mono xp-bar-link">Terms</Link>
         </div>
