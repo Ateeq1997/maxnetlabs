@@ -113,10 +113,10 @@ export const homeScenes: Scene[] = [
   openingScene,
   serviceScene("development", 1, "code"),
   serviceScene("ecommerce", 2, "cart"),
-  serviceScene("ai-solutions", 3, "network"),
+  serviceScene("ai-solutions", 3, "sparkles"),
   serviceScene("seo-search", 4, "search"),
   serviceScene("digital-marketing", 5, "growth"),
-  serviceScene("design-creative", 6, "pen"),
+  serviceScene("design-creative", 6, "pencil"),
   ...proofScenes,
   {
     id: "ways",

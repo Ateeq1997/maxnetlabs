@@ -4,8 +4,8 @@ import type { ShapeName } from "./shapes";
 export const categoryShapes: Record<string, ShapeName> = {
   development: "code",
   ecommerce: "cart",
-  "ai-solutions": "network",
+  "ai-solutions": "sparkles",
   "seo-search": "search",
   "digital-marketing": "growth",
-  "design-creative": "pen",
+  "design-creative": "pencil",
 };

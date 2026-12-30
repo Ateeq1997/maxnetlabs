@@ -69,7 +69,7 @@ export default function ServicesPage() {
         accent="Start here."
         statement
         subtitle="Is your problem: (a) no website or app yet, (b) a store that isn't converting, (c) nobody finding you online, or (d) too much manual work eating your week? Tell us and we'll point you to the right place — free."
-        shape="network"
+        shape="globe"
       />
 
       <CtaBand

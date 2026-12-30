@@ -130,26 +130,24 @@ const shapes = {
     text(ctx, "$", cx, y + s * 0.7, s * 0.24, LIGHT, "fill", 800);
   },
 
-  /** Neural network: AI solutions. */
-  network: (ctx, w, h) => {
-    const { s, x, y } = square(w, h, 0.9);
-    const lw = s * 0.008;
-    const layers = [3, 5, 5, 2];
-    const nodes: [number, number][][] = layers.map((count, li) =>
-      Array.from({ length: count }, (_, ni) => [
-        x + (s * (li + 0.5)) / layers.length,
-        y + (s * (ni + 0.5)) / count,
-      ])
+  /** The "Ask AI" sparkle icon (Lucide "sparkles", ISC licence): AI solutions. */
+  sparkles: (ctx, w, h) => {
+    const { s, x, y } = square(w, h, 0.92);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s / 24, s / 24);
+    ctx.lineWidth = 0.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = BRAND;
+    ctx.stroke(
+      new Path2D(
+        "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+      )
     );
-    for (let li = 0; li < nodes.length - 1; li++)
-      for (const a of nodes[li]) for (const b of nodes[li + 1]) line(ctx, [a, b], BRAND, lw);
-    for (const layer of nodes)
-      for (const [nx, ny] of layer) {
-        ctx.beginPath();
-        ctx.arc(nx, ny, s * 0.035, 0, Math.PI * 2);
-        ctx.fillStyle = LIGHT;
-        ctx.fill();
-      }
+    ctx.strokeStyle = LIGHT;
+    ctx.stroke(new Path2D("M20 2v4M22 4h-4M6 20a2 2 0 1 1-4 0a2 2 0 1 1 4 0"));
+    ctx.restore();
   },
 
   /** Magnifier over rising bars: SEO & search. */
@@ -191,21 +189,21 @@ const shapes = {
     );
   },
 
-  /** Bezier curve with handles and a pen nib: design. */
-  pen: (ctx, w, h) => {
-    const { s, x, y } = square(w, h, 0.9);
-    const lw = s * 0.012;
-    ctx.beginPath();
-    ctx.moveTo(x + s * 0.05, y + s * 0.75);
-    ctx.bezierCurveTo(x + s * 0.3, y + s * 0.05, x + s * 0.6, y + s * 1.0, x + s * 0.95, y + s * 0.3);
+  /** Pencil in a circle: design. */
+  pencil: (ctx, w, h) => {
+    const { s, cx, cy } = square(w, h, 0.88);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(s / 20.6, s / 20.6);
+    ctx.lineWidth = 0.55;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = BRAND;
+    ctx.stroke(new Path2D("M10 0A10 10 0 1 1-10 0A10 10 0 1 1 10 0"));
+    // Outline, then the scalloped edge where the wood meets the paint.
     ctx.strokeStyle = LIGHT;
-    ctx.lineWidth = lw * 1.8;
-    ctx.stroke();
-    line(ctx, [[x + s * 0.05, y + s * 0.75], [x + s * 0.3, y + s * 0.05]], BRAND, lw * 0.8);
-    line(ctx, [[x + s * 0.95, y + s * 0.3], [x + s * 0.6, y + s * 1.0]], BRAND, lw * 0.8);
-    for (const [px, py] of [[0.05, 0.75], [0.95, 0.3]] as const)
-      roundRect(ctx, x + s * px - s * 0.035, y + s * py - s * 0.035, s * 0.07, s * 0.07, 1, LIGHT, lw);
-    for (const [px, py] of [[0.3, 0.05], [0.6, 1.0]] as const) ellipse(ctx, x + s * px, y + s * py, s * 0.025, s * 0.025, BRAND, lw);
+    ctx.stroke(new Path2D("M-4 8.9V2L0-5L4 2V8.9M-4 2C-3 3.4-1.4 3.4 0 2C1.4 3.4 3 3.4 4 2"));
+    ctx.restore();
   },
 
   /** Three ascending steps with an arrow: ways to work with us. */
@@ -293,6 +291,9 @@ const shapes = {
 
 export type ShapeName = keyof typeof shapes | "dust";
 
+/** Share of bright particles, for drawings whose bright parts are small. */
+const LIGHT_SHARE: Partial<Record<ShapeName, number>> = { sparkles: 0.22 };
+
 export type SampledPoint = { x: number; y: number; light: boolean };
 
 /**
@@ -327,7 +328,7 @@ export function sampleShape(name: ShapeName, w: number, h: number, count: number
   if (!brand.length && !light.length) return [];
 
   const points: SampledPoint[] = [];
-  const lightShare = light.length ? (brand.length ? 0.38 : 1) : 0;
+  const lightShare = light.length ? (brand.length ? LIGHT_SHARE[name] ?? 0.38 : 1) : 0;
   for (let k = 0; k < count; k++) {
     const useLight = Math.random() < lightShare;
     const pool = useLight ? light : brand;
