@@ -79,7 +79,7 @@ const openingScene: Scene = {
         kicker: "Real Results, Not Promises",
         title: `We helped ${heroResult.client} turn website traffic into`,
         accent: `${heroResult.increase} more checkout sales in ${heroResult.timeframe}.`,
-        body: "Then we kept going — as their one team for the website, the store, the ads and the AI.",
+        body: "Then we kept going as their one team for the website, the store, the ads and the AI.",
       }
     : {
         kicker: "MaxNet Labs · Web, Ecommerce & AI",
@@ -163,7 +163,7 @@ export const homeScenes: Scene[] = [
     kicker: "MaxNet Labs · Web, Ecommerce & AI",
     title: "We don't just build websites and stores.",
     accent: "We prove they work.",
-    body: "MaxNet Labs builds websites, Shopify and WordPress stores, apps and AI tools — then grows them with SEO and digital marketing, reporting the real numbers every month. Bring us the problem and we will tell you honestly how we would solve it.",
+    body: "MaxNet Labs builds websites, Shopify and WordPress stores, apps and AI tools, then grows them with SEO and digital marketing, reporting the real numbers every month. Bring us the problem and we will tell you honestly how we would solve it.",
     actions: [
       { kind: "apply", label: "Get a free 20-minute site & store review" },
       ...(proofStory ? [{ kind: "link" as const, label: "See our real results", href: proofStory.href }] : []),

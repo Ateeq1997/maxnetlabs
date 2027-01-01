@@ -151,14 +151,14 @@ export default async function ServiceDetailPage({
             <CTAButton
               asChild
               variant="primary"
-              trackingLabel={`${detail.title} Hero — Book My Free Call`}
+              trackingLabel={`${detail.title} Hero: Book My Free Call`}
             >
               <Link href="/contact">Book My Free Call</Link>
             </CTAButton>
             <CTAButton
               asChild
               variant="secondary"
-              trackingLabel={`${detail.title} Hero — Explore Services`}
+              trackingLabel={`${detail.title} Hero: Explore Services`}
             >
               <Link href="/services">Explore All Services</Link>
             </CTAButton>

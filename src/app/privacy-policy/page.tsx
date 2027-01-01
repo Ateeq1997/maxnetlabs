@@ -136,14 +136,14 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul>
             <li>
-              <strong>Google Analytics 4</strong> — when enabled, GA4 uses
+              <strong>Google Analytics 4</strong>: when enabled, GA4 uses
               cookies to collect anonymized-where-possible usage data such
               as pages viewed, session duration, referral source and device
               type. This helps us understand what content is useful and
               where visitors come from.
             </li>
             <li>
-              <strong>Vercel Analytics &amp; Speed Insights</strong> — used
+              <strong>Vercel Analytics &amp; Speed Insights</strong>: used
               to measure page performance and traffic patterns in aggregate;
               this data is not used to individually identify you.
             </li>
@@ -164,17 +164,17 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul>
             <li>
-              <strong>Vercel</strong> — hosts the Site and provides
+              <strong>Vercel</strong>: hosts the Site and provides
               performance and traffic analytics (Vercel Analytics, Speed
               Insights).
             </li>
             <li>
-              <strong>Google Analytics</strong> (Google LLC) — provides
+              <strong>Google Analytics</strong> (Google LLC): provides
               website usage analytics when configured. See Google&apos;s
               own privacy policy for how it handles data on its platform.
             </li>
             <li>
-              <strong>Resend</strong> — the email delivery provider we use
+              <strong>Resend</strong>: the email delivery provider we use
               to send contact-form submissions to our inbox and to send you
               a confirmation, where applicable.
             </li>

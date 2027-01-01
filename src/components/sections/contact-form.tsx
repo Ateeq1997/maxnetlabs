@@ -112,7 +112,7 @@ function ContactForm() {
         );
       }
 
-      toast.success("Message sent — we'll be in touch soon.");
+      toast.success("Message sent. We'll be in touch soon.");
       trackEvent("contact_form_submit", { service: values.service });
       setIsSuccess(true);
     } catch (error) {
@@ -150,7 +150,7 @@ function ContactForm() {
           Message sent
         </h3>
         <p className="text-text-secondary max-w-md text-sm">
-          Thanks — we&apos;ll get back to you within one business day.
+          Thanks! We&apos;ll get back to you within one business day.
         </p>
         <CTAButton
           type="button"

@@ -70,7 +70,7 @@ const WAYS = [
 const BELIEFS = [
   {
     title: "Our Mission",
-    text: "We take one problem at a time, put one team and one named person behind it, and show you the real numbers every month — so every website, store, app and campaign earns its place in the business.",
+    text: "We take one problem at a time, put one team and one named person behind it, and show you the real numbers every month, so every website, store, app and campaign earns its place in the business.",
   },
   {
     title: "Our Vision",

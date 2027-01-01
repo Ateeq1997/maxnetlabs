@@ -8,8 +8,8 @@ import { z } from "zod";
 
 export const BUDGET_OPTIONS = [
   "Under $1k",
-  "$1k–$5k",
-  "$5k–$15k",
+  "$1k to $5k",
+  "$5k to $15k",
   "$15k+",
   "Not sure yet",
 ] as const;

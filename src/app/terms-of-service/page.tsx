@@ -110,8 +110,8 @@ export default function TermsOfServicePage() {
         <section id="intellectual-property" className="scroll-mt-28">
           <h2>Intellectual Property</h2>
           <p>
-            Unless otherwise stated, all content on the Site — including
-            text, graphics, logos, and case studies — is the property of
+            Unless otherwise stated, all content on the Site, including
+            text, graphics, logos, and case studies, is the property of
             {" "}{siteConfig.name} or its licensors and is protected by
             applicable intellectual property laws. You may not reproduce,
             distribute, or create derivative works from this content

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 
+import { SocialLinks } from "@/components/layout/social-links";
 import type { Scene, SceneAction as SceneActionData } from "@/data/home-scenes";
 import { siteConfig } from "@/data/site";
 import { chime, setSoundEnabled, soundEnabled, soundServerSnapshot, startSound, subscribeSound } from "@/lib/ambient-sound";
@@ -139,6 +140,8 @@ function SceneView({ scene, index, active, anchorRef, onPause }: SceneViewProps)
             ))}
           </div>
         ) : null}
+
+        {scene.finale ? <SocialLinks className="xp-late mt-6" /> : null}
       </div>
     </section>
   );

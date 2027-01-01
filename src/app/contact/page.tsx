@@ -78,7 +78,7 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
         eyebrow="Contact Us"
         title="Tell us what's not working."
-        accent="We'll tell you honestly how we'd fix it — no cost, no obligation."
+        accent="We'll tell you honestly how we'd fix it. No cost, no obligation."
         statement
         subtitle="Share a few details about what you want to achieve. A specialist will reply within one business day to arrange a free discovery call."
         shape="chat"

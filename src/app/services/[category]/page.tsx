@@ -170,14 +170,14 @@ export default async function ServiceCategoryPage({
             <CTAButton
               asChild
               variant="primary"
-              trackingLabel={`${category.title} Hero — Book My Free Call`}
+              trackingLabel={`${category.title} Hero: Book My Free Call`}
             >
               <Link href="/contact">Book My Free Call</Link>
             </CTAButton>
             <CTAButton
               asChild
               variant="secondary"
-              trackingLabel={`${category.title} Hero — Explore Services`}
+              trackingLabel={`${category.title} Hero: Explore Services`}
             >
               <Link href="/services">Explore All Services</Link>
             </CTAButton>

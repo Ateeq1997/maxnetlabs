@@ -9,6 +9,6 @@ export default async function Image() {
     eyebrow: "Our Services",
     title: "Technology and digital solutions for growth",
     subtitle:
-      "Development, AI, SEO, marketing and design — all under one roof.",
+      "Development, AI, SEO, marketing and design, all under one roof.",
   });
 }

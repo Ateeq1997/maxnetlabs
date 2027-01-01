@@ -30,14 +30,14 @@ export const proofStory: ProofStory | null = null as ProofStory | null;
 /** About, "Where We Come From": the new closing paragraph about an early client. */
 export const aboutClientStory: string | null = null as string | null;
 
-/** Starting prices, e.g. "$5,000–$12,000". Each one switches on its pricing FAQ. */
+/** Starting prices, e.g. "$5,000 to $12,000". Each one switches on its pricing FAQ. */
 export const startingPrices: {
   app: string | null;
   storeBuild: string | null;
   storeMigration: string | null;
   aiAgent: string | null;
   seoMonthly: string | null;
-  /** e.g. "3–6 months" */
+  /** e.g. "3 to 6 months" */
   seoTimeframe: string | null;
   marketingMonthly: string | null;
   logo: string | null;

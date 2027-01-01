@@ -31,7 +31,7 @@ export default function Error({
         </Eyebrow>
         <h1 className="text-3xl">We hit a snag loading this page</h1>
         <p className="max-w-md text-lg">
-          It&apos;s not you — something broke on our end. Try again, or head
+          It&apos;s not you. Something broke on our end. Try again, or head
           back to the homepage.
         </p>
 

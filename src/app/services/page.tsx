@@ -68,7 +68,7 @@ export default function ServicesPage() {
         title="Not sure which of these you actually need?"
         accent="Start here."
         statement
-        subtitle="Is your problem: (a) no website or app yet, (b) a store that isn't converting, (c) nobody finding you online, or (d) too much manual work eating your week? Tell us and we'll point you to the right place — free."
+        subtitle="Is your problem: (a) no website or app yet, (b) a store that isn't converting, (c) nobody finding you online, or (d) too much manual work eating your week? Tell us and we'll point you to the right place, free."
         shape="globe"
       />
 

@@ -34,13 +34,6 @@ import {
 } from "lucide-react";
 import type * as React from "react";
 
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedinIcon,
-  XIcon,
-} from "@/components/icons/brand-icons";
-
 export type IconComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 export const iconMap: Record<string, IconComponent> = {
@@ -76,10 +69,6 @@ export const iconMap: Record<string, IconComponent> = {
   PanelsTopLeft,
   ArrowLeftRight,
   ShieldCheck,
-  Linkedin: LinkedinIcon,
-  Facebook: FacebookIcon,
-  Instagram: InstagramIcon,
-  X: XIcon,
 };
 
 export function getIcon(name: string): IconComponent {

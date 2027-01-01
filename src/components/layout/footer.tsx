@@ -4,6 +4,8 @@ import { ApplyButton } from "@/components/apply/apply-button";
 import { serviceCategories } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
+import { SocialLinks } from "./social-links";
+
 const legalLinks = [
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms-of-service" },
@@ -42,12 +44,9 @@ function Footer() {
                 {link.label}
               </Link>
             ))}
-            {siteConfig.social.map((social) => (
-              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="label-mono footer-link !text-text-secondary">
-                {social.label}
-              </a>
-            ))}
           </nav>
+
+          <SocialLinks className="mt-8" />
 
           {siteConfig.address ? <address className="text-text-muted mt-6 text-sm not-italic">{siteConfig.address}</address> : null}
 

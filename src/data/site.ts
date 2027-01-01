@@ -27,19 +27,22 @@ export const siteConfig: SiteConfig = {
   // Google Maps > right-click the office > copy, e.g. { latitude: 0, longitude: 0 }.
   // Also written into photos by `npm run seo:images`.
   geo: null,
-  // e.g. "Monday – Friday, 9:00 AM – 6:00 PM (PKT)"
+  // e.g. "Monday to Friday, 9:00 AM – 6:00 PM (PKT)"
   businessHours: null,
   // The same hours, e.g. { days: ["Monday"], opens: "09:00", closes: "18:00" }
   openingHours: null,
   // Google Business Profile share link.
-  googleBusinessProfileUrl: null,
+  googleBusinessProfileUrl: "https://share.google/SRUiB4FTZFwhTMfMR",
   language: "en-US",
   locale: "en_US",
   // Bump this whenever page content changes meaningfully; it feeds the
   // sitemap's lastmod and each page's schema.org dateModified.
-  lastUpdated: "2026-12-29",
-  // Real profiles only, e.g.
-  // { label: "LinkedIn", href: "https://www.linkedin.com/company/...", icon: "Linkedin" }
+  lastUpdated: "2027-01-01",
+  // Real profiles only.
   // Icons available: Linkedin, Facebook, Instagram, X.
-  social: [],
+  social: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/maxnetlabz/", icon: "Linkedin" },
+    { label: "Facebook", href: "https://www.facebook.com/Maxnetlabz/", icon: "Facebook" },
+    { label: "Instagram", href: "https://www.instagram.com/upcomingaffairs/", icon: "Instagram" },
+  ],
 };

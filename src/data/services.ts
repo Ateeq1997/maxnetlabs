@@ -23,7 +23,7 @@ export const serviceCategories: ServiceCategory[] = [
     heroHeadline:
       "Stop paying developers to rebuild the same spreadsheet.",
     heroSubheadline:
-      "We build the one system your team will actually use — websites, web apps, mobile apps and internal tools, planned around how you really work, not a generic template.",
+      "We build the one system your team will actually use: websites, web apps, mobile apps and internal tools, planned around how you really work, not a generic template.",
     overview: [
       "Great software feels simple to use, but that simplicity comes from careful planning. Before we write any code, we map your users, workflows and data, so the product we build solves the real problem rather than the one described in a two-line brief. The result is software your customers enjoy using and your team can rely on.",
       "We build modern web applications, iOS and Android apps, and custom business systems using proven technologies such as Next.js, React, Node.js and Flutter. Every project includes automated testing, secure cloud deployment and documentation, so you own a well-built product rather than a fragile prototype.",
@@ -108,7 +108,7 @@ export const serviceCategories: ServiceCategory[] = [
     faqs: withPricing(
       "How much does it cost to build an app?",
       price.app &&
-        `Most fixed-scope mobile apps we build start around ${price.app} depending on complexity. We'll give you an exact number after a free scoping call — no cost, no obligation.`,
+        `Most fixed-scope mobile apps we build start around ${price.app} depending on complexity. We'll give you an exact number after a free scoping call, with no cost and no obligation.`,
       [
         {
           question: "How much does it cost to build an app?",
@@ -143,7 +143,7 @@ export const serviceCategories: ServiceCategory[] = [
     heroHeadline:
       "A store that loads fast, checks out smoothly, and doesn't lose sales to a clunky cart.",
     heroSubheadline:
-      "We build and fix Shopify, WordPress and WooCommerce stores — from first launch to migrations and ongoing support — so more visitors actually become paying customers.",
+      "We build and fix Shopify, WordPress and WooCommerce stores, from first launch to migrations and ongoing support, so more visitors actually become paying customers.",
     overview: [
       "A good-looking store isn't enough on its own. Online stores win on speed, trust and how easily a shopper gets from product page to paid order. We build ecommerce experiences around that journey: clear product information, fast mobile pages, simple checkouts, and the integrations your team needs to fulfil orders without manual work.",
       "We're platform specialists, not platform salespeople. Shopify suits brands that want a fully hosted platform built to scale. WordPress and WooCommerce suit businesses that want full ownership and deep flexibility. We build on both, migrate stores between platforms without losing rankings, and keep them secure and improving with ongoing maintenance.",
@@ -276,7 +276,7 @@ export const serviceCategories: ServiceCategory[] = [
       "AI assistants, agents and automations connected to your data and tools, built to handle real work reliably.",
     icon: "Sparkles",
     heroHeadline:
-      "AI that answers your customers' questions and frees up your team's time — not a science project.",
+      "AI that answers your customers' questions and frees up your team's time, not a science project.",
     heroSubheadline:
       "We build AI agents, chatbots and automations that handle the repetitive work (answering FAQs, qualifying leads, updating records) so your team can focus on what needs a human.",
     overview: [
@@ -403,7 +403,7 @@ export const serviceCategories: ServiceCategory[] = [
       "Technical SEO, local search and AI search visibility that bring a steady flow of qualified visitors.",
     icon: "Search",
     heroHeadline:
-      "Show up when your customers search — on Google, and now on AI answers too.",
+      "Show up when your customers search: on Google, and now on AI answers too.",
     heroSubheadline:
       "SEO, Google Business Profile, site indexing and the new AI/answer-engine visibility (AEO & GEO), handled together so nothing falls through the cracks.",
     overview: [
@@ -546,7 +546,7 @@ export const serviceCategories: ServiceCategory[] = [
     heroHeadline:
       "Marketing you can actually trace back to sales.",
     heroSubheadline:
-      "Strategy, social media, and paid advertising — planned and reported together so you always know what's working and what to cut.",
+      "Strategy, social media, and paid advertising, planned and reported together so you always know what's working and what to cut.",
     overview: [
       "Good marketing starts with knowing who your best customers are and what makes them buy. We combine audience research, sharp creative and careful tracking to build campaigns that reach people at the right moment, on the platforms they actually use, with a message that moves them to act.",
       "From Google and Meta ads to always-on social content and community management, we run every channel against clear goals such as cost per lead, return on ad spend and customer lifetime value. You get transparent reporting, regular testing and a team that keeps shifting budget toward what works.",
@@ -670,9 +670,9 @@ export const serviceCategories: ServiceCategory[] = [
       "Brand identities, UI/UX and marketing creative that make your business look as good as it is.",
     icon: "Palette",
     heroHeadline:
-      "Design that looks right and works right — the first time.",
+      "Design that looks right and works right, the first time.",
     heroSubheadline:
-      "Logo, brand graphics and UI/UX design built to match how your customers actually use your site, store or app — not just how it looks in a mockup.",
+      "Logo, brand graphics and UI/UX design built to match how your customers actually use your site, store or app, not just how it looks in a mockup.",
     overview: [
       "Customers decide whether to trust a business within seconds, often before reading a single word. Professional, consistent design signals quality, makes your marketing more effective and helps you charge what you're worth. We design with that purpose in mind: every visual choice should make your business easier to understand and easier to choose.",
       "Our designers create logos and complete brand identities, user-friendly interfaces for websites and apps, and creative assets for social media, ads and print. Everything is delivered with clear guidelines and organized source files, so your brand stays consistent wherever it appears.",

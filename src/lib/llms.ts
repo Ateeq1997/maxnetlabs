@@ -29,6 +29,9 @@ function header() {
     ...(siteConfig.businessHours ? [`- Hours: ${siteConfig.businessHours}`] : []),
     `- Contact form: ${url}/contact`,
     ...siteConfig.social.map((social) => `- ${social.label}: ${social.href}`),
+    ...(siteConfig.googleBusinessProfileUrl
+      ? [`- Google Business Profile: ${siteConfig.googleBusinessProfileUrl}`]
+      : []),
   ];
 }
 

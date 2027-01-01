@@ -173,7 +173,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
     // instead of sending an email so the form still works end to end
     // without requiring real credentials.
     console.info(
-      "[contact] RESEND_API_KEY not set — logging submission instead of sending email:",
+      "[contact] RESEND_API_KEY not set, logging submission instead of sending email:",
       emailFields
     );
     return NextResponse.json({ success: true });

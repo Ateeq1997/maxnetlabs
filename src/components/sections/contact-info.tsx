@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { WhatsappIcon } from "@/components/icons/brand-icons";
+import { SocialLinks } from "@/components/layout/social-links";
 import { Card } from "@/components/ui/card";
 import { siteConfig } from "@/data/site";
-import { getIcon } from "@/lib/icons";
 
 const CONTACT_CARDS = [
   {
@@ -91,23 +91,7 @@ function ContactInfo() {
         })}
       </div>
 
-      <div className="flex items-center gap-3 empty:hidden">
-        {siteConfig.social.map((social) => {
-          const Icon = getIcon(social.icon);
-          return (
-            <Link
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              className="border-border text-text-secondary hover:border-accent hover:text-accent focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex size-10 items-center justify-center rounded-full border transition-colors outline-none"
-            >
-              <Icon className="size-4" aria-hidden="true" />
-            </Link>
-          );
-        })}
-      </div>
+      <SocialLinks />
     </div>
   );
 }

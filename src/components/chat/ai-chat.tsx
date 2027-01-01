@@ -99,12 +99,15 @@ function AiChat() {
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const write = (reply: string) =>
+    // House style: no long dashes, even if the model uses one.
+    const write = (raw: string) => {
+      const reply = raw.replace(/(\d)\s*[—–]\s*(\d)/g, "$1 to $2").replace(/\s*[—–]\s*/g, ", ");
       setMessages((current) => {
         const next = [...current];
         next[next.length - 1] = { role: "assistant", content: reply };
         return next;
       });
+    };
 
     try {
       const response = await fetch("/api/chat", {
